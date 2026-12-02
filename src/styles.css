@@ -8,6 +8,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "./fonts.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -103,10 +104,34 @@
   --ring: var(--coral);
 }
 
+/*
+ * Font del sito (Google Fonts, licenza SIL OFL 1.1), incorporati in src/fonts.css:
+ * - Archivo Expanded (larghezza 125, pesi 600-800): titolo hero, numeri grandi, logotipo.
+ *   Scelto perché le sue metriche restano entro il 5% di Transforma 600 (x-height, larghezza media).
+ * - Figtree (pesi 400-800): titoli di sezione, testi, interfaccia. Entro il 4% di Proxima Nova.
+ * I file contengono solo i caratteri latini usati in italiano e le funzioni kern/liga/tnum.
+ * Le famiglie "Fallback" allineano Arial alle misure dei font veri: il testo non salta quando arrivano.
+ */
+@font-face {
+  font-family: "Archivo Expanded Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arial");
+  size-adjust: 123%;
+  ascent-override: 71.4%;
+  descent-override: 17.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Figtree Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  size-adjust: 103.5%;
+  ascent-override: 91.7%;
+  descent-override: 24.1%;
+  line-gap-override: 0%;
+}
+
 @theme inline {
-  /* Adobe Fonts embed and exact family names are pending user input. */
-  --font-display: Georgia, serif;
-  --font-sans: "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Archivo Expanded", "Archivo Expanded Fallback", Arial, sans-serif;
+  --font-sans: "Figtree", "Figtree Fallback", Arial, sans-serif;
   --color-ink: var(--ink);
   --color-cream: var(--cream);
   --color-olive: var(--olive);
@@ -140,6 +165,36 @@ html { scroll-behavior: smooth; }
     color: var(--color-foreground);
     font-family: var(--font-sans);
   }
-  h1, h2, h3, h4 { font-family: var(--font-display); }
+  /* Gerarchia come nel sito di riferimento: font largo solo per il titolo principale,
+     titoli di sezione nel font del testo in peso 800. */
+  h1 { font-family: var(--font-display); }
+  h2, h3, h4 { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.01em; }
+  body { font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
   section[id] { scroll-margin-top: 5rem; }
+}
+
+/*
+ * Scala tipografica (fuori dai layer, quindi prevale sulle classi Tailwind dei componenti).
+ * clamp(min, preferito, max): cresce in modo fluido da 360 px a 1440 px di larghezza.
+ */
+h1 {
+  font-size: clamp(3rem, 1.6rem + 7vw, 8.5rem);
+  line-height: 0.98;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+main h2 {
+  font-size: clamp(2.25rem, 1.7rem + 2.4vw, 3.75rem);
+  line-height: 1.08;
+}
+/* Numeri grandi (metriche, servizi): cifre a larghezza fissa, così i contatori animati non "ballano". */
+.font-display {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: 700;
+}
+
+/* Le metriche stanno in una colonna stretta accanto al reel: il font largo va un po' ridotto. */
+#risultati .font-display {
+  font-size: clamp(1.625rem, 1.2rem + 0.9vw, 2.125rem);
+  line-height: 1.05;
 }
