@@ -6,6 +6,7 @@ import { ArrowUp, Download, GraduationCap, Instagram, Linkedin, Menu, Mic, X } f
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Reveal, Counter } from "@/components/site/motion";
 import { ReelPlayer } from "@/components/site/ReelPlayer";
+import { HeroBackground } from "@/components/site/HeroBackground";
 import { reels } from "@/data/reels";
 import { caseStudies, type CaseStudy } from "@/data/caseStudies";
 import { experiences, cvPdfUrl } from "@/data/experiences";
@@ -74,17 +75,16 @@ function Header() {
 
 function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden bg-butter pt-32 pb-24 md:pt-44 md:pb-36">
-      <div aria-hidden className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-mustard/70" />
-      <div aria-hidden className="absolute -bottom-32 right-1/4 h-72 w-72 rounded-full bg-coral/40" />
+    <section id="top" className="relative overflow-hidden bg-ink pt-32 pb-24 text-cream md:pt-44 md:pb-36">
+      <HeroBackground />
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <Reveal>
           <p className="mb-6 inline-block rounded-full bg-ink px-4 py-1.5 text-sm font-bold text-butter">{site.role}</p>
-          <h1 className="text-6xl font-black leading-[0.95] tracking-tight sm:text-7xl md:text-[9rem]">
-            Gianna<br />Palucci<span className="text-wine">.</span>
+          <h1 className="text-6xl font-black leading-[1.05] sm:text-7xl md:text-[9rem]">
+            Gianna<br />Palucci.
           </h1>
           <p className="mt-8 max-w-xl text-xl md:text-2xl">{site.tagline}</p>
-          <a href="#contatti" className={`${btnPrimary} mt-10 text-lg`}>Contattami</a>
+          <a href="#contatti" className={`${btnPrimary} mt-10 text-lg hover:bg-wine`}>Contattami</a>
         </Reveal>
       </div>
     </section>

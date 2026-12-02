@@ -1,0 +1,4 @@
+- [x] Sostituire lo sfondo dell’apertura con video, poster e velo scuro, rispettando le preferenze di movimento.
+- [x] Rimuovere i vecchi font e applicare i fallback richiesti.
+- [ ] Attivare Transforma e Proxima Nova: manca il codice Adobe Fonts e i nomi esatti delle famiglie.
+- [ ] Verificare apertura su desktop/mobile e comportamento senza animazioni.

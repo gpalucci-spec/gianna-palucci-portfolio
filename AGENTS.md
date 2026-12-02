@@ -32,3 +32,4 @@ use the editor.
 ## Project rules
 - Editable content (reels, case studies, experiences, events, site copy) lives in src/data/*.ts — keeps updates out of layout code.
 - Brand colors are tokens (ink, cream, olive, mustard, wine, butter, coral) in src/styles.css; olive/coral are never used as small text on light backgrounds (fails WCAG AA).
+- Hero media pointers live in src/data/hero.ts; HeroBackground mounts video only after checking reduced-motion preferences so SSR and reduced-motion users receive the poster without video.
