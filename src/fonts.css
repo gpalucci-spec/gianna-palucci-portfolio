@@ -1,0 +1,200 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "./fonts.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.75rem;
+  /* Palette: olive #6B8F24, mustard #E6B65B, dark red #8A0000, light yellow #F0E78E, coral #CD5B5B */
+  --ink: oklch(0.218 0 0);            /* #1A1A1A */
+  --cream: oklch(0.995 0.012 95);     /* #FFFDF5 */
+  --olive: oklch(0.594 0.14 124);     /* #6B8F24 */
+  --mustard: oklch(0.795 0.12 80);    /* #E6B65B */
+  --wine: oklch(0.386 0.158 29.2);    /* #8A0000 */
+  --butter: oklch(0.917 0.11 104);    /* #F0E78E */
+  --coral: oklch(0.629 0.137 22.5);   /* #CD5B5B */
+  --background: var(--cream);
+  --foreground: var(--ink);
+  --card: var(--cream);
+  --card-foreground: var(--ink);
+  --popover: var(--cream);
+  --popover-foreground: var(--ink);
+  --primary: var(--wine);
+  --primary-foreground: var(--cream);
+  --secondary: var(--butter);
+  --secondary-foreground: var(--ink);
+  --muted: var(--butter);
+  --muted-foreground: oklch(0.36 0 0);
+  --accent: var(--mustard);
+  --accent-foreground: var(--ink);
+  --destructive: var(--wine);
+  --destructive-foreground: var(--cream);
+  --border: oklch(0.218 0 0 / 15%);
+  --input: oklch(0.218 0 0 / 30%);
+  --ring: var(--coral);
+}
+
+/*
+ * Font del sito (Google Fonts, licenza SIL OFL 1.1), incorporati in src/fonts.css:
+ * - Archivo Expanded (larghezza 125, pesi 600-800): titolo hero, numeri grandi, logotipo.
+ *   Scelto perché le sue metriche restano entro il 5% di Transforma 600 (x-height, larghezza media).
+ * - Figtree (pesi 400-800): titoli di sezione, testi, interfaccia. Entro il 4% di Proxima Nova.
+ * I file contengono solo i caratteri latini usati in italiano e le funzioni kern/liga/tnum.
+ * Le famiglie "Fallback" allineano Arial alle misure dei font veri: il testo non salta quando arrivano.
+ */
+@font-face {
+  font-family: "Archivo Expanded Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arial");
+  size-adjust: 123%;
+  ascent-override: 71.4%;
+  descent-override: 17.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Figtree Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  size-adjust: 103.5%;
+  ascent-override: 91.7%;
+  descent-override: 24.1%;
+  line-gap-override: 0%;
+}
+
+@theme inline {
+  --font-display: "Archivo Expanded", "Archivo Expanded Fallback", Arial, sans-serif;
+  --font-sans: "Figtree", "Figtree Fallback", Arial, sans-serif;
+  --color-ink: var(--ink);
+  --color-cream: var(--cream);
+  --color-olive: var(--olive);
+  --color-mustard: var(--mustard);
+  --color-wine: var(--wine);
+  --color-butter: var(--butter);
+  --color-coral: var(--coral);
+}
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  &.is-visible { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto !important; }
+}
+
+html { scroll-behavior: smooth; }
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+  /* Gerarchia come nel sito di riferimento: font largo solo per il titolo principale,
+     titoli di sezione nel font del testo in peso 800. */
+  h1 { font-family: var(--font-display); }
+  h2, h3, h4 { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.01em; }
+  body { font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  section[id] { scroll-margin-top: 5rem; }
+}
+
+/*
+ * Scala tipografica (fuori dai layer, quindi prevale sulle classi Tailwind dei componenti).
+ * clamp(min, preferito, max): cresce in modo fluido da 360 px a 1440 px di larghezza.
+ */
+h1 {
+  font-size: clamp(3rem, 1.6rem + 7vw, 8.5rem);
+  line-height: 0.98;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+main h2 {
+  font-size: clamp(2.25rem, 1.7rem + 2.4vw, 3.75rem);
+  line-height: 1.08;
+}
+/* Numeri grandi (metriche, servizi): cifre a larghezza fissa, così i contatori animati non "ballano". */
+.font-display {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: 700;
+}
+
+/* Le metriche stanno in una colonna stretta accanto al reel: il font largo va un po' ridotto. */
+#risultati .font-display {
+  font-size: clamp(1.625rem, 1.2rem + 0.9vw, 2.125rem);
+  line-height: 1.05;
+}
