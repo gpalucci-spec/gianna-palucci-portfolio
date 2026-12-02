@@ -53,8 +53,8 @@ export function HeroBackground() {
             "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
         }}
       />
-      {/* Un'unica onda nel rosso scuro della sezione Risultati: il video "scorre" nella sezione successiva senza stacchi. */}
-      <div className="absolute inset-x-0 bottom-0 h-16 md:h-24">
+      {/* Un'unica onda nel rosso scuro della sezione Risultati. Scende 4px oltre il bordo (tagliati dalla sezione) così non resta la riga sottile tra hero e Risultati. */}
+      <div className="absolute inset-x-0 -bottom-1 h-[calc(4rem+4px)] md:h-[calc(6rem+4px)]">
         <Wave fill="#8A0000" opacity={1} duration={18} offset={0} />
       </div>
     </div>
