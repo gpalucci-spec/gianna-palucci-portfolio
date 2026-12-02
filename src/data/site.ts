@@ -1,15 +1,16 @@
 export const site = {
   name: "Gianna Palucci",
   role: "Social Media Strategist & Marketer",
-  tagline: "[FRASE DI PRESENTAZIONE]",
-  bio: "[BIO]",
+  tagline: "Unisco sensibilità artistica e pensiero data-driven per dare voce a chi vuole distinguersi online.",
+  bio: "Sono una Social Media Strategist con una laurea magistrale in Arti Visive e una tesi in Semiotica del Visibile. Dal 2021 trasformo dati e insight in strategie social, campagne Meta Ads, blog e newsletter, prima da freelance e oggi in Webshop Pescara, per brand di settori molto diversi tra loro. Lavoro per far crescere community, engagement e vendite.",
   linkedin: "#[LINK LINKEDIN]",
   instagram: "#[LINK INSTAGRAM]",
 };
 
 export const education = [
-  { title: "Laurea in Beni Culturali", school: "Università dell'Aquila" },
-  { title: "Laurea magistrale in Arti Visive", school: "Università di Bologna" },
+  { title: "Attestato Social Media Manager", school: "CIFAP Formazione · 2021" },
+  { title: "Laurea magistrale in Arti Visive", school: "Università di Bologna · 2019" },
+  { title: "Laurea triennale in Beni Culturali e Ambientali", school: "Università dell'Aquila · 2015" },
 ];
 
 export const services = [
