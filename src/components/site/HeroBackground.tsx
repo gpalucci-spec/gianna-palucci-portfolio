@@ -54,9 +54,9 @@ export function HeroBackground() {
         }}
       />
       {/* Un'unica onda nello stesso colore (token --wine) della sezione Risultati. Scende 4px oltre il bordo (tagliati dalla sezione) così non resta la riga sottile tra hero e Risultati. */}
-      <div className="absolute inset-x-0 -bottom-1 h-[calc(4rem+4px)] 
-                <Wave fill="var(--wine)" opacity={1} duration={18} offset={0} />
+      <div className="absolute inset-x-0 -bottom-1 h-[calc(4rem+4px)] md:h-[calc(6rem+4px)]">
+        <Wave fill="var(--wine)" opacity={1} duration={18} offset={0} />
       </div>
     </div>
   );
-}md:h-[calc(6rem+4px)]">
+}
