@@ -12,6 +12,7 @@ import {
   Mail,
   Menu,
   Mic,
+  Play,
   X,
 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -20,16 +21,23 @@ import { ReelPlayer } from "@/components/site/ReelPlayer";
 import { reels } from "@/data/reels";
 import { caseStudies, type CaseStudy } from "@/data/caseStudies";
 import { experiences, cvPdfUrl } from "@/data/experiences";
-import { events } from "@/data/events";
+import { events, type SpeakerEvent } from "@/data/events";
 import { site, education, services, navItems } from "@/data/site";
+import portraitImg from "@/assets/gianna-palucci.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Gianna Palucci — Social Media Strategist & Marketer" },
-      { name: "description", content: "Strategia social, contenuti, Meta Ads e analisi. Risultati, casi studio e CV di Gianna Palucci." },
+      {
+        name: "description",
+        content: "Strategia social, contenuti, Meta Ads e analisi. Risultati, casi studio e CV di Gianna Palucci.",
+      },
       { property: "og:title", content: "Gianna Palucci — Social Media Strategist & Marketer" },
-      { property: "og:description", content: "Strategia social, contenuti, Meta Ads e analisi. Risultati, casi studio e CV." },
+      {
+        property: "og:description",
+        content: "Strategia social, contenuti, Meta Ads e analisi. Risultati, casi studio e CV.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -70,9 +78,7 @@ function SectionTitle({
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <span
           className={`inline-block border px-2.5 py-0.5 font-mono text-xs font-bold tracking-widest ${
-            dark
-              ? "border-yamabuki bg-yamabuki text-ink"
-              : "border-ink bg-ink text-yamabuki"
+            dark ? "border-yamabuki bg-yamabuki text-ink" : "border-ink bg-ink text-yamabuki"
           }`}
         >
           [{index}]
@@ -218,11 +224,7 @@ function Hero() {
                 </div>
 
                 <div className="my-6 border-2 border-washi/20 bg-ink p-4">
-                  <svg
-                    viewBox="0 0 320 200"
-                    className="h-auto w-full"
-                    aria-hidden="true"
-                  >
+                  <svg viewBox="0 0 320 200" className="h-auto w-full" aria-hidden="true">
                     <rect width="320" height="200" fill="#0B0B10" />
                     <rect x="24" y="24" width="68" height="152" fill="#1A4BFF" />
                     <circle cx="176" cy="100" r="68" fill="#FF2E1A" />
@@ -232,14 +234,7 @@ function Hero() {
                       stroke="#FFC800"
                       strokeWidth="10"
                     />
-                    <line
-                      x1="24"
-                      y1="100"
-                      x2="296"
-                      y2="100"
-                      stroke="#F7F5F0"
-                      strokeWidth="3"
-                    />
+                    <line x1="24" y1="100" x2="296" y2="100" stroke="#F7F5F0" strokeWidth="3" />
                     <rect x="272" y="24" width="24" height="24" fill="#FFC800" />
                   </svg>
                 </div>
@@ -348,7 +343,7 @@ function About() {
           <Reveal>
             <div className="relative border-2 border-ink bg-yamabuki p-3 shadow-[8px_8px_0px_0px_var(--vermilion)]">
               <img
-                src="/images/gianna-palucci.jpg"
+                src={portraitImg}
                 alt="Ritratto di Gianna Palucci"
                 width={900}
                 height={1125}
@@ -506,36 +501,109 @@ function Services() {
   );
 }
 
+function SpeakerCard({ event, index }: { event: SpeakerEvent; index: number }) {
+  const [playing, setPlaying] = useState(false);
+  const aspectClass = event.aspect === "9/16" ? "aspect-[9/16]" : "aspect-video";
+  const youtubePoster = event.youtubeId
+    ? event.photo || `https://i.ytimg.com/vi/${event.youtubeId}/hqdefault.jpg`
+    : undefined;
+
+  return (
+    <article className="flex h-full flex-col overflow-hidden border-2 border-ink bg-washi shadow-[6px_6px_0px_0px_var(--ink)] transition-transform hover:-translate-y-1">
+      <div className="flex items-center justify-between border-b-2 border-ink bg-ink px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-washi">
+        <span className="flex items-center gap-2">
+          <span className="inline-block h-2 w-2 bg-vermilion" aria-hidden="true" />
+          SPEECH // {event.name}
+        </span>
+        <span className="text-yamabuki">0{index + 1}</span>
+      </div>
+
+      {event.youtubeId ? (
+        playing ? (
+          <div className={`w-full border-b-2 border-ink bg-ink ${aspectClass}`}>
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${event.youtubeId}?autoplay=1&rel=0`}
+              title={`${event.talk} — ${event.name}`}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              className="h-full w-full border-0"
+            />
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setPlaying(true)}
+            aria-label={`Riproduci lo speech: ${event.talk}`}
+            className={`group relative block w-full overflow-hidden border-b-2 border-ink bg-ink text-left ${aspectClass}`}
+          >
+            <img
+              src={youtubePoster}
+              alt={`${event.talk} — ${event.name}`}
+              loading="lazy"
+              className="h-full w-full object-cover opacity-90 transition-transform duration-300 group-hover:scale-105 group-hover:opacity-100"
+            />
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-ink/35 transition-colors group-hover:bg-ink/20">
+              <span className="flex h-16 w-16 items-center justify-center border-2 border-washi bg-vermilion text-washi shadow-[4px_4px_0px_0px_var(--yamabuki)] transition-transform group-hover:scale-105">
+                <Play className="ml-1 h-7 w-7 fill-current" aria-hidden />
+              </span>
+              <span className="border border-ink bg-yamabuki px-3 py-1 font-mono text-xs font-bold uppercase tracking-widest text-ink">
+                Guarda l&apos;intervento
+              </span>
+            </div>
+          </button>
+        )
+      ) : event.videoSrc ? (
+        <video
+          src={event.videoSrc}
+          poster={event.photo}
+          controls
+          playsInline
+          preload="metadata"
+          className={`w-full border-b-2 border-ink bg-ink object-cover ${aspectClass}`}
+        />
+      ) : event.photo ? (
+        <img
+          src={event.photo}
+          alt={event.name}
+          loading="lazy"
+          className="aspect-[4/3] w-full border-b-2 border-ink object-cover"
+        />
+      ) : (
+        <div className="flex aspect-[4/3] items-center justify-center border-b-2 border-ink bg-yamabuki font-mono text-sm font-bold uppercase tracking-widest text-ink">
+          [FOTO EVENTO 0{index + 1}]
+        </div>
+      )}
+
+      <div className="flex flex-1 flex-col justify-between p-6">
+        <div>
+          <p className="inline-flex items-center gap-2 bg-vermilion px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-washi">
+            <Mic className="h-3.5 w-3.5" aria-hidden />
+            {event.name}
+            {event.date ? ` · ${event.date}` : ""}
+          </p>
+          <h3 className="mt-4 text-2xl font-black">{event.talk}</h3>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 function Speaker() {
+  const gridCols =
+    events.length === 1
+      ? "max-w-3xl"
+      : events.length === 2
+        ? "md:grid-cols-2"
+        : "md:grid-cols-2 lg:grid-cols-3";
+
   return (
     <section id="speaker" className="border-b-2 border-ink bg-washi py-24 text-ink md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <SectionTitle index="05" kicker="Speaker" title="Sul palco." />
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className={`grid gap-8 ${gridCols}`}>
           {events.map((e, i) => (
             <Reveal key={i} delay={i * 100}>
-              <article className="flex h-full flex-col overflow-hidden border-2 border-ink bg-washi shadow-[6px_6px_0px_0px_var(--ink)] transition-transform hover:-translate-y-1">
-                {e.photo ? (
-                  <img
-                    src={e.photo}
-                    alt={e.name}
-                    loading="lazy"
-                    className="aspect-[4/3] w-full border-b-2 border-ink object-cover"
-                  />
-                ) : (
-                  <div className="flex aspect-[4/3] items-center justify-center border-b-2 border-ink bg-yamabuki font-mono text-sm font-bold uppercase tracking-widest text-ink">
-                    [FOTO EVENTO 0{i + 1}]
-                  </div>
-                )}
-                <div className="p-6">
-                  <p className="inline-flex items-center gap-2 bg-vermilion px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-washi">
-                    <Mic className="h-3.5 w-3.5" aria-hidden />
-                    {e.name}
-                    {e.date ? ` · ${e.date}` : ""}
-                  </p>
-                  <h3 className="mt-4 text-2xl font-black">{e.talk}</h3>
-                </div>
-              </article>
+              <SpeakerCard event={e} index={i} />
             </Reveal>
           ))}
         </div>
