@@ -634,12 +634,15 @@ function SpeakerCard({ event, index }: { event: SpeakerEvent; index: number }) {
               loading="lazy"
               className="h-full w-full object-cover opacity-90 transition-transform duration-300 group-hover:scale-105 group-hover:opacity-100"
             />
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-ink/35 transition-colors group-hover:bg-ink/20">
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2.5 bg-ink/40 px-4 text-center transition-colors group-hover:bg-ink/25">
               <span className="flex h-16 w-16 items-center justify-center border-2 border-washi bg-vermilion text-washi shadow-[4px_4px_0px_0px_var(--yamabuki)] transition-transform group-hover:scale-105">
                 <Play className="ml-1 h-7 w-7 fill-current" aria-hidden />
               </span>
               <span className="border border-ink bg-yamabuki px-3 py-1 font-mono text-xs font-bold uppercase tracking-widest text-ink">
                 Guarda l&apos;intervento
+              </span>
+              <span className="bg-ink/85 px-2.5 py-0.5 font-mono text-[10px] text-washi/90">
+                Avviando il video accetti i cookie di YouTube
               </span>
             </div>
           </button>
@@ -1070,7 +1073,7 @@ function Contact() {
               GDPR // ART. 13 REG. UE 2016/679
             </p>
             <DialogTitle className="mt-2 font-display text-2xl font-black">
-              Informativa sul trattamento dei dati
+              Informativa sintetica privacy
             </DialogTitle>
             <DialogDescription className="sr-only">
               Informativa privacy per il modulo di contatto
@@ -1081,16 +1084,17 @@ function Contact() {
               <strong>Titolare del trattamento:</strong> {site.name} ({CONTACT_EMAIL}).
             </p>
             <p>
-              <strong>Finalità e base giuridica:</strong> i dati inseriti (nome, indirizzo email e contenuto del messaggio) sono trattati esclusivamente per rispondere alla tua richiesta di contatto o preventivo entro 24 ore lavorative (esecuzione di misure precontrattuali su richiesta dell&apos;interessato).
+              <strong>Finalità:</strong> i dati inseriti (nome, email e messaggio) sono trattati esclusivamente per rispondere alla tua richiesta entro 24 ore lavorative (art. 6.1.b GDPR), senza cessione a terzi né invio di newsletter.
             </p>
             <p>
-              <strong>Conservazione e comunicazione:</strong> i dati non vengono ceduti a terzi per finalità commerciali né inseriti in newsletter senza esplicito consenso, e sono conservati per il tempo strettamente necessario a gestire la conversazione.
-            </p>
-            <p>
-              <strong>Diritti dell&apos;interessato:</strong> puoi richiedere in qualsiasi momento accesso, rettifica o cancellazione dei tuoi dati scrivendo a{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold text-vermilion underline">
-                {CONTACT_EMAIL}
-              </a>
+              Per l&apos;informativa completa sui fornitori tecnici e sui tuoi diritti consulta la{" "}
+              <Link
+                to="/privacy-policy"
+                onClick={() => setPrivacyOpen(false)}
+                className="font-bold text-vermilion underline"
+              >
+                Privacy Policy completa
+              </Link>
               .
             </p>
           </div>
@@ -1103,37 +1107,54 @@ function Contact() {
 function Footer() {
   return (
     <footer className="border-t-2 border-ink bg-ink py-12 text-washi">
-      <div className="mx-auto flex max-w-7xl flex-col items-start gap-6 px-5 sm:flex-row sm:items-center sm:justify-between md:px-8">
-        <div className="flex items-center gap-3">
-          <HankoStamp size="sm" />
-          <p className="font-display text-2xl font-bold">{site.name}</p>
-        </div>
-        <div className="flex flex-wrap items-center gap-5">
-          <Link
-            to="/blog"
-            className="font-mono text-xs font-bold uppercase tracking-wider text-yamabuki hover:underline"
-          >
-            Blog
-          </Link>
-          {socialChannels.map(({ href, label, Icon }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={label}
-              className="hover:text-yamabuki"
+      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 md:px-8">
+        <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3">
+            <HankoStamp size="sm" />
+            <div>
+              <p className="font-display text-2xl font-bold">{site.name}</p>
+              <p className="font-mono text-xs text-washi/70">Pescara, Italia · {CONTACT_EMAIL}</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-5">
+            <Link
+              to="/blog"
+              className="font-mono text-xs font-bold uppercase tracking-wider text-yamabuki hover:underline"
             >
-              <Icon aria-hidden />
-            </a>
-          ))}
+              Blog
+            </Link>
+            {socialChannels.map(({ href, label, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="hover:text-yamabuki"
+              >
+                <Icon aria-hidden />
+              </a>
+            ))}
+          </div>
+          <a
+            href="#top"
+            className="inline-flex items-center gap-2 font-mono text-sm font-bold uppercase tracking-wider hover:text-yamabuki"
+          >
+            <ArrowUp className="h-4 w-4" aria-hidden /> Torna su
+          </a>
         </div>
-        <a
-          href="#top"
-          className="inline-flex items-center gap-2 font-mono text-sm font-bold uppercase tracking-wider hover:text-yamabuki"
-        >
-          <ArrowUp className="h-4 w-4" aria-hidden /> Torna su
-        </a>
+
+        <div className="flex flex-col justify-between gap-4 border-t border-washi/15 pt-6 font-mono text-xs text-washi/70 sm:flex-row sm:items-center">
+          <p>© {new Date().getFullYear()} {site.name} — Tutti i diritti riservati.</p>
+          <div className="flex flex-wrap items-center gap-5">
+            <Link to="/privacy-policy" className="hover:text-yamabuki hover:underline">
+              Privacy Policy
+            </Link>
+            <Link to="/cookie-policy" className="hover:text-yamabuki hover:underline">
+              Cookie Policy
+            </Link>
+          </div>
+        </div>
       </div>
     </footer>
   );
