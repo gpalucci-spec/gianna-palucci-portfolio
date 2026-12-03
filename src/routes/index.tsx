@@ -188,131 +188,64 @@ function Header() {
 }
 
 function Hero() {
-  const pillars = [
-    { num: "01", label: "Strategia" },
-    { num: "02", label: "Contenuti" },
-    { num: "03", label: "Meta Ads" },
-    { num: "04", label: "Analisi" },
+  const metadata = [
+    { label: "BASE", value: "Pescara · Remoto" },
+    { label: "FOCUS", value: "Social Strategy · Content · Meta Ads" },
+    { label: "ESPERIENZA", value: "Dal 2021" },
   ];
 
   return (
     <section
       id="top"
-      className="border-b-2 border-ink bg-ink pt-32 pb-24 text-washi md:pt-40 md:pb-32"
+      className="border-b-2 border-ink bg-ink pt-32 pb-20 text-washi md:pt-40 md:pb-24"
     >
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-7">
-            <Reveal>
-              <div className="mb-7 inline-flex items-center gap-2.5 border border-yamabuki bg-yamabuki/10 px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-widest text-yamabuki">
-                <span>[00]</span>
-                <span>{site.role}</span>
-              </div>
-
-              <h1 className="text-washi">
-                Gianna
-                <br />
-                <span className="inline-block">
-                  Palucci
-                  <span className="text-vermilion">.</span>
-                </span>
-              </h1>
-
-              <p className="mt-8 max-w-xl border-l-4 border-vermilion pl-5 text-lg leading-relaxed text-washi/90 md:text-2xl">
-                {site.tagline}
-              </p>
-
-              <div className="mt-10 flex flex-wrap items-center gap-4">
-                <a
-                  href="#contatti"
-                  className="inline-flex items-center justify-center gap-2 border-2 border-vermilion bg-vermilion px-7 py-4 text-base font-bold uppercase tracking-wider text-washi shadow-[5px_5px_0px_0px_var(--yamabuki)] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0px_0px_var(--yamabuki)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-yamabuki"
-                >
-                  Contattami <ArrowUpRight className="h-5 w-5" aria-hidden />
-                </a>
-                <a
-                  href="#risultati"
-                  className="inline-flex items-center justify-center gap-2 border-2 border-washi/40 bg-transparent px-7 py-4 text-base font-bold uppercase tracking-wider text-washi transition-colors hover:border-yamabuki hover:text-yamabuki"
-                >
-                  Vedi i risultati
-                </a>
-              </div>
-            </Reveal>
+        <Reveal>
+          <div className="mb-8 flex flex-wrap items-center gap-3.5">
+            <HankoStamp text="GP" size="md" />
+            <div className="inline-flex items-center gap-2.5 border border-yamabuki bg-yamabuki/10 px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-widest text-yamabuki">
+              <span>[00]</span>
+              <span>{site.role}</span>
+            </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <Reveal delay={140}>
-              <div className="border-2 border-washi bg-ink p-6 shadow-[8px_8px_0px_0px_var(--vermilion)] md:p-8">
-                <div className="flex items-center justify-between gap-4 border-b border-washi/20 pb-5">
-                  <div>
-                    <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-yamabuki">
-                      DAL 2021 · PESCARA / REMOTO
-                    </p>
-                    <p className="mt-1 font-display text-lg font-bold text-washi">
-                      {site.name}
-                    </p>
-                  </div>
-                  <HankoStamp text="GP" />
-                </div>
+          <h1 className="max-w-4xl text-washi">
+            Gianna
+            <br />
+            <span className="inline-block">
+              Palucci
+              <span className="text-vermilion">.</span>
+            </span>
+          </h1>
 
-                <div className="border-b border-washi/20 py-6">
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-vermilion">
-                    TRACK RECORD &amp; IMPATTO
-                  </p>
-                  <ul className="mt-4 space-y-3 text-sm leading-relaxed text-washi/90">
-                    <li className="flex items-start gap-2.5">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-yamabuki" aria-hidden="true" />
-                      <span>
-                        Strategie social, contenuti nativi e campagne{" "}
-                        <strong className="font-bold text-washi">Meta Ads</strong> dal 2021 per brand B2B e B2C.
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-2.5">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-yamabuki" aria-hidden="true" />
-                      <span>
-                        Formazione in{" "}
-                        <strong className="font-bold text-washi">Semiotica del Visibile</strong> e intervento da speaker agli{" "}
-                        <strong className="font-bold text-washi">Innovative Days</strong>.
-                      </span>
-                    </li>
-                  </ul>
-                  <a
-                    href="#risultati"
-                    className="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-yamabuki underline decoration-yamabuki/50 decoration-2 underline-offset-4 transition-colors hover:text-washi hover:decoration-vermilion focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-yamabuki"
-                  >
-                    Esplora i numeri reali <ArrowUpRight className="h-4 w-4" aria-hidden />
-                  </a>
-                </div>
+          <p className="mt-8 max-w-2xl border-l-4 border-vermilion pl-5 text-xl leading-relaxed text-washi/95 md:text-2xl">
+            {site.tagline}
+          </p>
 
-                <div className="pt-6">
-                  <p className="mb-3 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-washi/70">
-                    AREE DI INTERVENTO
-                  </p>
-                  <nav aria-label="Aree di intervento">
-                    <ul className="grid grid-cols-2 gap-3">
-                      {pillars.map((p) => (
-                        <li key={p.num}>
-                          <a
-                            href="#servizi"
-                            className="group flex items-center justify-between border border-washi/30 px-3 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-washi transition-colors hover:border-yamabuki hover:text-yamabuki focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-yamabuki"
-                          >
-                            <span className="flex items-center gap-2">
-                              <span className="text-yamabuki">{p.num}</span>
-                              <span>{p.label}</span>
-                            </span>
-                            <ArrowUpRight
-                              className="h-3.5 w-3.5 text-washi/50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-yamabuki"
-                              aria-hidden
-                            />
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </nav>
-                </div>
-              </div>
-            </Reveal>
+          <div className="mt-10 flex flex-wrap items-center gap-4">
+            <a
+              href="#contatti"
+              className="inline-flex items-center justify-center gap-2 border-2 border-vermilion bg-vermilion px-7 py-4 text-base font-bold uppercase tracking-wider text-washi shadow-[5px_5px_0px_0px_var(--yamabuki)] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0px_0px_var(--yamabuki)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-yamabuki"
+            >
+              Contattami <ArrowUpRight className="h-5 w-5" aria-hidden />
+            </a>
+            <a
+              href="#risultati"
+              className="inline-flex items-center justify-center gap-2 border-2 border-washi/40 bg-transparent px-7 py-4 text-base font-bold uppercase tracking-wider text-washi transition-colors hover:border-yamabuki hover:text-yamabuki focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-yamabuki"
+            >
+              Vedi i risultati
+            </a>
           </div>
-        </div>
+
+          <dl className="mt-16 grid gap-4 border-t border-washi/15 pt-6 font-mono text-xs uppercase tracking-wider sm:grid-cols-3 sm:gap-6">
+            {metadata.map((item) => (
+              <div key={item.label} className="flex flex-wrap items-baseline gap-2">
+                <dt className="font-bold text-yamabuki">{item.label} //</dt>
+                <dd className="text-washi/85">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
       </div>
     </section>
   );
