@@ -6,8 +6,8 @@ import {
   ArrowUp,
   ArrowUpRight,
   Download,
+  Facebook,
   GraduationCap,
-  Instagram,
   Linkedin,
   Mail,
   Menu,
@@ -46,6 +46,19 @@ export const Route = createFileRoute("/")({
 });
 
 const CONTACT_EMAIL = "giannapalucci88@gmail.com";
+
+const socialChannels = [
+  {
+    href: site.linkedin,
+    label: "LinkedIn",
+    Icon: Linkedin,
+  },
+  {
+    href: site.facebook,
+    label: "Facebook",
+    Icon: Facebook,
+  },
+].filter((channel) => Boolean(channel.href));
 
 const btnVermilion =
   "inline-flex items-center justify-center gap-2 border-2 border-ink bg-vermilion px-7 py-3.5 font-bold uppercase tracking-wider text-washi shadow-[4px_4px_0px_0px_var(--ink)] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_var(--ink)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-cobalt";
@@ -708,22 +721,17 @@ function Contact() {
               >
                 <Mail className="h-5 w-5" aria-hidden /> {CONTACT_EMAIL}
               </a>
-              <a
-                href={site.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border-2 border-ink bg-washi px-5 py-3 font-bold text-ink shadow-[4px_4px_0px_0px_var(--ink)] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-cobalt hover:text-washi"
-              >
-                <Linkedin className="h-5 w-5" aria-hidden /> LinkedIn
-              </a>
-              <a
-                href={site.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border-2 border-ink bg-washi px-5 py-3 font-bold text-ink shadow-[4px_4px_0px_0px_var(--ink)] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-vermilion hover:text-washi"
-              >
-                <Instagram className="h-5 w-5" aria-hidden /> Instagram
-              </a>
+              {socialChannels.map(({ href, label, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border-2 border-ink bg-washi px-5 py-3 font-bold text-ink shadow-[4px_4px_0px_0px_var(--ink)] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-cobalt hover:text-washi"
+                >
+                  <Icon className="h-5 w-5" aria-hidden /> {label}
+                </a>
+              ))}
             </div>
           </Reveal>
         </div>
@@ -781,24 +789,18 @@ function Footer() {
           <p className="font-display text-2xl font-bold">{site.name}</p>
         </div>
         <div className="flex gap-5">
-          <a
-            href={site.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="hover:text-yamabuki"
-          >
-            <Linkedin />
-          </a>
-          <a
-            href={site.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram"
-            className="hover:text-yamabuki"
-          >
-            <Instagram />
-          </a>
+          {socialChannels.map(({ href, label, Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              className="hover:text-yamabuki"
+            >
+              <Icon aria-hidden />
+            </a>
+          ))}
         </div>
         <a
           href="#top"
