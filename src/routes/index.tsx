@@ -6,6 +6,8 @@ import {
   ArrowUp,
   ArrowUpRight,
   Award,
+  Check,
+  Copy,
   Download,
   Facebook,
   GraduationCap,
@@ -55,6 +57,11 @@ export const Route = createFileRoute("/")({
 
 const CONTACT_EMAIL = "giannapalucci88@gmail.com";
 
+// Inserisci qui la tua chiave pubblica gratuita di Web3Forms (https://web3forms.com)
+// per ricevere i messaggi direttamente su giannapalucci88@gmail.com senza aprire il client mail.
+// Finché resta vuota (""), il form usa automaticamente il fallback mailto:.
+const WEB3FORMS_ACCESS_KEY: string = "";
+
 const socialChannels = [
   {
     href: site.linkedin,
@@ -69,7 +76,7 @@ const socialChannels = [
 ].filter((channel) => Boolean(channel.href));
 
 const btnVermilion =
-  "inline-flex items-center justify-center gap-2 border-2 border-ink bg-vermilion px-7 py-3.5 font-bold uppercase tracking-wider text-washi shadow-[4px_4px_0px_0px_var(--ink)] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_var(--ink)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-cobalt";
+  "inline-flex items-center justify-center gap-2 border-2 border-ink bg-vermilion px-7 py-3.5 font-bold uppercase tracking-wider text-washi shadow-[4px_4px_0px_0px_var(--ink)] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_var(--ink)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-cobalt disabled:pointer-events-none disabled:opacity-60";
 
 function HankoStamp({ text = "GP", size = "md" }: { text?: string; size?: "sm" | "md" }) {
   const dims = size === "sm" ? "h-8 w-8 text-xs" : "h-12 w-12 text-base";
@@ -747,10 +754,38 @@ const contactSchema = z.object({
 
 function Contact() {
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [copied, setCopied] = useState(false);
+  const [privacyOpen, setPrivacyOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submittedMode, setSubmittedMode] = useState<"api" | "mailto" | null>(null);
 
-  const onSubmit = (ev: FormEvent<HTMLFormElement>) => {
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setCopied(true);
+      toast.success("Indirizzo email copiato negli appunti!");
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      toast.error("Copia non riuscita: seleziona manualmente l'indirizzo email.");
+    }
+  };
+
+  const openMailtoFallback = (name: string, email: string, message: string) => {
+    const subject = encodeURIComponent(`Contatto dal sito: ${name}`);
+    const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    setSubmittedMode("mailto");
+    toast.success("Ho aperto il tuo programma di posta con il messaggio già pronto: premi Invia per spedirlo.");
+  };
+
+  const onSubmit = async (ev: FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
-    const fd = new FormData(ev.currentTarget);
+    const formEl = ev.currentTarget;
+    const fd = new FormData(formEl);
+
+    // Campo honeypot antispam: se compilato da un bot, interrompi silenziosamente.
+    if (fd.get("botcheck")) return;
+
     const res = contactSchema.safeParse({
       name: fd.get("name"),
       email: fd.get("email"),
@@ -766,12 +801,47 @@ function Contact() {
       setErrors(e);
       return;
     }
+
     setErrors({});
     const { name, email, message } = res.data;
-    const subject = encodeURIComponent(`Contatto dal sito: ${name}`);
-    const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-    toast.success("Ho aperto il tuo programma di posta con il messaggio già pronto!");
+    const accessKey = WEB3FORMS_ACCESS_KEY.trim();
+
+    if (!accessKey) {
+      openMailtoFallback(name, email, message);
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `Nuovo contatto dal sito: ${name}`,
+          from_name: name,
+          name,
+          email,
+          replyto: email,
+          message,
+        }),
+      });
+      const result = (await response.json()) as { success?: boolean };
+      if (response.ok && result.success) {
+        formEl.reset();
+        setSubmittedMode("api");
+        toast.success("Messaggio inviato! Ti rispondo in 24 ore lavorative.");
+      } else {
+        openMailtoFallback(name, email, message);
+      }
+    } catch {
+      openMailtoFallback(name, email, message);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const field =
@@ -789,14 +859,32 @@ function Contact() {
         <div>
           <SectionTitle index="07" kicker="Contatti" title="Lavoriamo insieme." />
           <Reveal>
-            <p className="text-lg">Raccontami il tuo progetto: ti rispondo al più presto.</p>
-            <div className="mt-8 flex flex-wrap gap-4">
+            <p className="text-lg">Raccontami il tuo progetto: ti rispondo in 24 ore lavorative.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
                 className="inline-flex items-center gap-2 border-2 border-ink bg-yamabuki px-5 py-3 font-bold text-ink shadow-[4px_4px_0px_0px_var(--ink)] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5"
               >
                 <Mail className="h-5 w-5" aria-hidden /> {CONTACT_EMAIL}
               </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                aria-label="Copia indirizzo email negli appunti"
+                className="inline-flex items-center gap-2 border-2 border-ink bg-washi px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider text-ink shadow-[4px_4px_0px_0px_var(--ink)] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-ink hover:text-yamabuki focus-visible:outline-3 focus-visible:outline-cobalt"
+              >
+                {copied ? (
+                  <>
+                    <Check className="h-4 w-4 text-vermilion" aria-hidden /> Copiata
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-4 w-4" aria-hidden /> Copia email
+                  </>
+                )}
+              </button>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-3">
               {socialChannels.map(({ href, label, Icon }) => (
                 <a
                   key={label}
@@ -818,18 +906,35 @@ function Contact() {
             noValidate
             className="space-y-5 border-2 border-ink bg-washi p-6 shadow-[8px_8px_0px_0px_var(--ink)] md:p-8"
           >
+            {/* Campo honeypot nascosto per bloccare spam automatico */}
+            <input
+              type="checkbox"
+              name="botcheck"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
+
             <div>
               <label htmlFor="name" className="font-mono text-xs font-bold uppercase tracking-wider">
                 Nome
               </label>
-              <input id="name" name="name" maxLength={100} className={field} />
+              <input id="name" name="name" autoComplete="name" maxLength={100} className={field} />
               {err("name")}
             </div>
             <div>
               <label htmlFor="email" className="font-mono text-xs font-bold uppercase tracking-wider">
                 Email
               </label>
-              <input id="email" name="email" type="email" maxLength={255} className={field} />
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                maxLength={255}
+                className={field}
+              />
               {err("email")}
             </div>
             <div>
@@ -842,16 +947,79 @@ function Contact() {
             <div>
               <label className="flex items-start gap-3 text-sm">
                 <input type="checkbox" name="privacy" required className="mt-1 h-5 w-5 accent-vermilion" />
-                <span>Ho letto e accetto l&apos;informativa privacy *</span>
+                <span>
+                  Ho letto e accetto l&apos;
+                  <button
+                    type="button"
+                    onClick={() => setPrivacyOpen(true)}
+                    className="font-bold text-vermilion underline decoration-2 underline-offset-4 hover:text-cobalt focus-visible:outline-3 focus-visible:outline-cobalt"
+                  >
+                    informativa privacy
+                  </button>{" "}
+                  *
+                </span>
               </label>
               {err("privacy")}
             </div>
-            <button type="submit" className={`${btnVermilion} w-full`}>
-              Invia messaggio
+            <button type="submit" disabled={isSubmitting} className={`${btnVermilion} w-full`}>
+              {isSubmitting ? "Invio in corso..." : "Invia messaggio"}
             </button>
+
+            {submittedMode === "api" && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="border-2 border-ink bg-yamabuki p-4 text-sm font-bold text-ink"
+              >
+                Messaggio ricevuto! Ti risponderò entro 24 ore lavorative all&apos;indirizzo email indicato.
+              </div>
+            )}
+            {submittedMode === "mailto" && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="border-2 border-ink bg-yamabuki p-4 text-sm font-bold text-ink"
+              >
+                Si è aperto il tuo programma di posta con il messaggio già compilato: premi Invia per spedirlo (ti rispondo in 24 ore lavorative).
+              </div>
+            )}
           </form>
         </Reveal>
       </div>
+
+      <Dialog open={privacyOpen} onOpenChange={setPrivacyOpen}>
+        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-none border-2 border-ink bg-washi shadow-[8px_8px_0px_0px_var(--vermilion)] sm:max-w-lg">
+          <DialogHeader>
+            <p className="inline-block w-fit bg-cobalt px-2.5 py-0.5 font-mono text-xs font-bold uppercase tracking-wider text-washi">
+              GDPR // ART. 13 REG. UE 2016/679
+            </p>
+            <DialogTitle className="mt-2 font-display text-2xl font-black">
+              Informativa sul trattamento dei dati
+            </DialogTitle>
+            <DialogDescription className="sr-only">
+              Informativa privacy per il modulo di contatto
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-3 border-t-2 border-ink pt-4 text-sm leading-relaxed text-ink/90">
+            <p>
+              <strong>Titolare del trattamento:</strong> {site.name} ({CONTACT_EMAIL}).
+            </p>
+            <p>
+              <strong>Finalità e base giuridica:</strong> i dati inseriti (nome, indirizzo email e contenuto del messaggio) sono trattati esclusivamente per rispondere alla tua richiesta di contatto o preventivo entro 24 ore lavorative (esecuzione di misure precontrattuali su richiesta dell&apos;interessato).
+            </p>
+            <p>
+              <strong>Conservazione e comunicazione:</strong> i dati non vengono ceduti a terzi per finalità commerciali né inseriti in newsletter senza esplicito consenso, e sono conservati per il tempo strettamente necessario a gestire la conversazione.
+            </p>
+            <p>
+              <strong>Diritti dell&apos;interessato:</strong> puoi richiedere in qualsiasi momento accesso, rettifica o cancellazione dei tuoi dati scrivendo a{" "}
+              <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold text-vermilion underline">
+                {CONTACT_EMAIL}
+              </a>
+              .
+            </p>
+          </div>
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }
