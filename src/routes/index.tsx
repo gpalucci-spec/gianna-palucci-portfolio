@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { z } from "zod";
 import { toast } from "sonner";
@@ -7,6 +7,7 @@ import {
   ArrowUpRight,
   Award,
   Check,
+  Clock,
   Copy,
   Download,
   Facebook,
@@ -25,6 +26,7 @@ import { reels } from "@/data/reels";
 import { caseStudies, type CaseStudy } from "@/data/caseStudies";
 import { experiences, cvPdfUrl } from "@/data/experiences";
 import { events, type SpeakerEvent } from "@/data/events";
+import { blogPosts } from "@/data/posts";
 import {
   site,
   education,
@@ -41,12 +43,12 @@ export const Route = createFileRoute("/")({
       { title: "Gianna Palucci — Social Media Strategist & Marketer" },
       {
         name: "description",
-        content: "Strategia social, contenuti, Meta Ads e analisi. Risultati, casi studio e CV di Gianna Palucci.",
+        content: "Strategia social, contenuti, Meta Ads e analisi. Risultati, casi studio, blog e CV di Gianna Palucci.",
       },
       { property: "og:title", content: "Gianna Palucci — Social Media Strategist & Marketer" },
       {
         property: "og:description",
-        content: "Strategia social, contenuti, Meta Ads e analisi. Risultati, casi studio e CV.",
+        content: "Strategia social, contenuti, Meta Ads e analisi. Risultati, casi studio, blog e CV.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -138,7 +140,7 @@ function Header() {
           <span>{site.name}</span>
         </a>
         <nav className="hidden lg:block" aria-label="Principale">
-          <ul className="flex items-center gap-6 text-sm font-bold uppercase tracking-wider">
+          <ul className="flex items-center gap-5 text-sm font-bold uppercase tracking-wider">
             {navItems.map((n, i) => (
               <li key={n.id}>
                 <a
@@ -702,11 +704,93 @@ function Speaker() {
   );
 }
 
+function BlogPreview() {
+  const featured = blogPosts.slice(0, 3);
+
+  return (
+    <section id="blog" className="border-b-2 border-ink bg-washi py-24 text-ink md:py-32">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <div className="mb-12 flex flex-col justify-between gap-6 md:mb-16 md:flex-row md:items-end">
+          <Reveal>
+            <div className="mb-4 flex flex-wrap items-center gap-3">
+              <span className="inline-block border border-ink bg-ink px-2.5 py-0.5 font-mono text-xs font-bold tracking-widest text-yamabuki">
+                [06]
+              </span>
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-vermilion">
+                Insight &amp; Blog
+              </p>
+            </div>
+            <h2 className="text-4xl font-black leading-[1.03] md:text-6xl">
+              Idee, dati e metodo.
+            </h2>
+          </Reveal>
+
+          <Reveal delay={100}>
+            <Link
+              to="/blog"
+              className="inline-flex items-center gap-2 border-2 border-ink bg-yamabuki px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-ink shadow-[4px_4px_0px_0px_var(--ink)] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5"
+            >
+              Esplora tutti gli articoli <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </Reveal>
+        </div>
+
+        <div className="grid gap-8 lg:grid-cols-3">
+          {featured.map((post, i) => (
+            <Reveal key={post.slug} delay={i * 110}>
+              <article className="flex h-full flex-col justify-between border-2 border-ink bg-washi shadow-[6px_6px_0px_0px_var(--ink)] transition-transform hover:-translate-y-1">
+                <div>
+                  <div className="flex items-center justify-between border-b-2 border-ink bg-ink px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-washi">
+                    <span className="text-yamabuki">{post.category}</span>
+                    <span>0{i + 1}</span>
+                  </div>
+
+                  <div className="p-6">
+                    <div className="flex items-center gap-3 font-mono text-xs font-bold text-ink/70">
+                      <time dateTime={post.publishedAt}>{post.publishedLabel}</time>
+                      <span>·</span>
+                      <span className="inline-flex items-center gap-1 text-cobalt">
+                        <Clock className="h-3.5 w-3.5" aria-hidden /> {post.readingTime}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-3 text-2xl font-black leading-snug text-ink">
+                      <Link
+                        to="/blog/$slug"
+                        params={{ slug: post.slug }}
+                        className="hover:text-vermilion"
+                      >
+                        {post.title}
+                      </Link>
+                    </h3>
+
+                    <p className="mt-3 text-sm leading-relaxed text-ink/85">{post.excerpt}</p>
+                  </div>
+                </div>
+
+                <div className="border-t-2 border-ink px-6 py-4">
+                  <Link
+                    to="/blog/$slug"
+                    params={{ slug: post.slug }}
+                    className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-vermilion hover:underline"
+                  >
+                    Leggi l&apos;articolo <ArrowUpRight className="h-4 w-4" aria-hidden />
+                  </Link>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Cv() {
   return (
     <section id="cv" className="border-b-2 border-ink bg-ink py-24 text-washi md:py-32">
       <div className="mx-auto max-w-4xl px-5 md:px-8">
-        <SectionTitle index="06" kicker="CV" title="Esperienze." dark />
+        <SectionTitle index="07" kicker="CV" title="Esperienze." dark />
         <ol className="relative border-l-2 border-vermilion">
           {experiences.map((x, i) => (
             <li key={i} className="relative mb-12 pl-8 last:mb-0">
@@ -850,7 +934,7 @@ function Contact() {
     <section id="contatti" className="bg-washi py-24 text-ink md:py-32">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 md:grid-cols-2 md:px-8">
         <div>
-          <SectionTitle index="07" kicker="Contatti" title="Lavoriamo insieme." />
+          <SectionTitle index="08" kicker="Contatti" title="Lavoriamo insieme." />
           <Reveal>
             <p className="text-lg">Raccontami il tuo progetto: ti rispondo in 24 ore lavorative.</p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -1024,7 +1108,13 @@ function Footer() {
           <HankoStamp size="sm" />
           <p className="font-display text-2xl font-bold">{site.name}</p>
         </div>
-        <div className="flex gap-5">
+        <div className="flex flex-wrap items-center gap-5">
+          <Link
+            to="/blog"
+            className="font-mono text-xs font-bold uppercase tracking-wider text-yamabuki hover:underline"
+          >
+            Blog
+          </Link>
           {socialChannels.map(({ href, label, Icon }) => (
             <a
               key={label}
@@ -1061,6 +1151,7 @@ function Index() {
         <Cases />
         <Services />
         <Speaker />
+        <BlogPreview />
         <Cv />
         <Contact />
       </main>
