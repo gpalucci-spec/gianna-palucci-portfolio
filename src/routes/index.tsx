@@ -56,7 +56,7 @@ export const Route = createFileRoute("/")({
 });
 
 const CONTACT_EMAIL = "giannapalucci88@gmail.com";
-const WEB3FORMS_ACCESS_KEY: string = "ab530cb4-8c6e-4283-9212-0fdd0c7bf914";
+const WEB3FORMS_ACCESS_KEY = "ab530cb4-8c6e-4283-9212-0fdd0c7bf914";
 
 const socialChannels = [
   {
@@ -387,7 +387,6 @@ function About() {
             <p className="text-lg leading-relaxed text-ink/90">{site.bio}</p>
           </Reveal>
 
-          {/* Blocco 1: Formazione Accademica (solo lauree e titoli universitari) */}
           <Reveal delay={140}>
             <div className="mt-10 border-2 border-ink bg-cobalt p-6 text-washi shadow-[6px_6px_0px_0px_var(--ink)] md:p-7">
               <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-washi/25 pb-4">
@@ -414,7 +413,6 @@ function About() {
             </div>
           </Reveal>
 
-          {/* Blocco 2: Certificazioni & Attestati verificabili */}
           <Reveal delay={220}>
             <div className="mt-6 border-2 border-ink bg-washi p-6 text-ink shadow-[6px_6px_0px_0px_var(--vermilion)] md:p-7">
               <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b-2 border-ink pb-4">
@@ -946,4 +944,127 @@ function Contact() {
                   <button
                     type="button"
                     onClick={() => setPrivacyOpen(true)}
-                    className="font
+                    className="font-bold text-vermilion underline decoration-2 underline-offset-4 hover:text-cobalt focus-visible:outline-3 focus-visible:outline-cobalt"
+                  >
+                    informativa privacy
+                  </button>{" "}
+                  *
+                </span>
+              </label>
+              {err("privacy")}
+            </div>
+            <button type="submit" disabled={isSubmitting} className={`${btnVermilion} w-full`}>
+              {isSubmitting ? "Invio in corso..." : "Invia messaggio"}
+            </button>
+
+            {submittedMode === "api" && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="border-2 border-ink bg-yamabuki p-4 text-sm font-bold text-ink"
+              >
+                Messaggio ricevuto! Ti risponderò entro 24 ore lavorative all&apos;indirizzo email indicato.
+              </div>
+            )}
+            {submittedMode === "mailto" && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="border-2 border-ink bg-yamabuki p-4 text-sm font-bold text-ink"
+              >
+                Si è aperto il tuo programma di posta con il messaggio già compilato: premi Invia per spedirlo (ti rispondo in 24 ore lavorative).
+              </div>
+            )}
+          </form>
+        </Reveal>
+      </div>
+
+      <Dialog open={privacyOpen} onOpenChange={setPrivacyOpen}>
+        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-none border-2 border-ink bg-washi shadow-[8px_8px_0px_0px_var(--vermilion)] sm:max-w-lg">
+          <DialogHeader>
+            <p className="inline-block w-fit bg-cobalt px-2.5 py-0.5 font-mono text-xs font-bold uppercase tracking-wider text-washi">
+              GDPR // ART. 13 REG. UE 2016/679
+            </p>
+            <DialogTitle className="mt-2 font-display text-2xl font-black">
+              Informativa sul trattamento dei dati
+            </DialogTitle>
+            <DialogDescription className="sr-only">
+              Informativa privacy per il modulo di contatto
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-3 border-t-2 border-ink pt-4 text-sm leading-relaxed text-ink/90">
+            <p>
+              <strong>Titolare del trattamento:</strong> {site.name} ({CONTACT_EMAIL}).
+            </p>
+            <p>
+              <strong>Finalità e base giuridica:</strong> i dati inseriti (nome, indirizzo email e contenuto del messaggio) sono trattati esclusivamente per rispondere alla tua richiesta di contatto o preventivo entro 24 ore lavorative (esecuzione di misure precontrattuali su richiesta dell&apos;interessato).
+            </p>
+            <p>
+              <strong>Conservazione e comunicazione:</strong> i dati non vengono ceduti a terzi per finalità commerciali né inseriti in newsletter senza esplicito consenso, e sono conservati per il tempo strettamente necessario a gestire la conversazione.
+            </p>
+            <p>
+              <strong>Diritti dell&apos;interessato:</strong> puoi richiedere in qualsiasi momento accesso, rettifica o cancellazione dei tuoi dati scrivendo a{" "}
+              <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold text-vermilion underline">
+                {CONTACT_EMAIL}
+              </a>
+              .
+            </p>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="border-t-2 border-ink bg-ink py-12 text-washi">
+      <div className="mx-auto flex max-w-7xl flex-col items-start gap-6 px-5 sm:flex-row sm:items-center sm:justify-between md:px-8">
+        <div className="flex items-center gap-3">
+          <HankoStamp size="sm" />
+          <p className="font-display text-2xl font-bold">{site.name}</p>
+        </div>
+        <div className="flex gap-5">
+          {socialChannels.map(({ href, label, Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              className="hover:text-yamabuki"
+            >
+              <Icon aria-hidden />
+            </a>
+          ))}
+        </div>
+        <a
+          href="#top"
+          className="inline-flex items-center gap-2 font-mono text-sm font-bold uppercase tracking-wider hover:text-yamabuki"
+        >
+          <ArrowUp className="h-4 w-4" aria-hidden /> Torna su
+        </a>
+      </div>
+    </footer>
+  );
+}
+
+function Index() {
+  return (
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <KineticTicker />
+        <Results />
+        <About />
+        <Cases />
+        <Services />
+        <Speaker />
+        <Cv />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  );
+}
