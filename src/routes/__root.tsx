@@ -24,7 +24,10 @@ function NotFoundComponent() {
           La pagina che cerchi non esiste o è stata spostata.
         </p>
         <div className="mt-6">
-          <Link className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90" to="/">
+          <Link
+            to="/"
+            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          >
             Torna alla home
           </Link>
         </div>
@@ -73,26 +76,31 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Gianna Palucci — Social Media Strategist & Marketer" },
-      { name: "description", content: "Sito personale di Gianna Palucci, Social Media Strategist & Marketer: risultati, casi studio, servizi e CV." },
+      {
+        name: "description",
+        content:
+          "Sito personale di Gianna Palucci, Social Media Strategist & Marketer: risultati, casi studio, servizi e CV.",
+      },
       { name: "author", content: "Gianna Palucci" },
       { property: "og:title", content: "Gianna Palucci — Social Media Strategist & Marketer" },
-      { property: "og:description", content: "Sito personale di Gianna Palucci, Social Media Strategist & Marketer: risultati, casi studio, servizi e CV." },
+      {
+        property: "og:description",
+        content:
+          "Sito personale di Gianna Palucci, Social Media Strategist & Marketer: risultati, casi studio, servizi e CV.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-          ],
+    ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.svg?v=2", type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,
@@ -105,11 +113,11 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="it">
       <head>
-        <HeadContent/>
+        <HeadContent />
       </head>
       <body>
         {children}
-        <Scripts/>
+        <Scripts />
       </body>
     </html>
   );
@@ -120,9 +128,9 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet/> breaks all child routes. */}
-      <Outlet/>
-      <Toaster position="top-center"/>
+      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <Outlet />
+      <Toaster position="top-center" />
     </QueryClientProvider>
   );
 }
