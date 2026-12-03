@@ -170,7 +170,6 @@ function Hero() {
     >
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Colonna principale (7 colonne): gerarchia tipografica netta e spazio negativo */}
           <div className="lg:col-span-7">
             <Reveal>
               <div className="mb-7 inline-flex items-center gap-2.5 border border-yamabuki bg-yamabuki/10 px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-widest text-yamabuki">
@@ -208,7 +207,6 @@ function Hero() {
             </Reveal>
           </div>
 
-          {/* Colonna destra (5 colonne): composizione modernista giapponese a campiture piatte */}
           <div className="lg:col-span-5">
             <Reveal delay={140}>
               <div className="border-2 border-washi bg-ink p-6 shadow-[8px_8px_0px_0px_var(--vermilion)] md:p-8">
@@ -219,7 +217,6 @@ function Hero() {
                   <HankoStamp text="GP" />
                 </div>
 
-                {/* Grafica geometrica pura ad alto impatto (campiture piatte) */}
                 <div className="my-6 border-2 border-washi/20 bg-ink p-4">
                   <svg
                     viewBox="0 0 320 200"
@@ -247,7 +244,6 @@ function Hero() {
                   </svg>
                 </div>
 
-                {/* I 4 pilastri reali dei servizi senza alcun testo finto */}
                 <ul className="grid grid-cols-2 gap-3 pt-1">
                   {pillars.map((p) => (
                     <li
@@ -351,12 +347,16 @@ function About() {
         <div className="md:col-span-5">
           <Reveal>
             <div className="relative border-2 border-ink bg-yamabuki p-3 shadow-[8px_8px_0px_0px_var(--vermilion)]">
-              <div className="flex aspect-[4/5] flex-col items-center justify-center border-2 border-dashed border-ink bg-washi p-6 text-center">
+              <img
+                src="/images/gianna-palucci.jpg"
+                alt="Ritratto di Gianna Palucci"
+                width={900}
+                height={1125}
+                loading="lazy"
+                className="aspect-[4/5] w-full border-2 border-ink object-cover object-[50%_30%]"
+              />
+              <div className="absolute right-6 bottom-6">
                 <HankoStamp text="GP" />
-                <p className="mt-4 font-mono text-sm font-bold uppercase tracking-widest text-ink">
-                  [FOTO RITRATTO]
-                </p>
-                <p className="mt-1 text-xs text-ink/70">Formato consigliato 4:5</p>
               </div>
             </div>
           </Reveal>
@@ -551,12 +551,12 @@ function Cv() {
         <SectionTitle index="06" kicker="CV" title="Esperienze." dark />
         <ol className="relative border-l-2 border-vermilion">
           {experiences.map((x, i) => (
-            <li key={i} className="mb-12 ml-8 last:mb-0">
+            <li key={i} className="relative mb-12 pl-8 last:mb-0">
+              <span
+                aria-hidden="true"
+                className="absolute -left-[9px] top-1.5 h-4 w-4 border-2 border-ink bg-yamabuki"
+              />
               <Reveal delay={i * 100}>
-                <span
-                  aria-hidden
-                  className="absolute -left-[9px] mt-1.5 h-4 w-4 border-2 border-ink bg-yamabuki"
-                />
                 <p className="font-mono text-sm font-bold uppercase tracking-wider text-yamabuki">
                   {x.years}
                 </p>
