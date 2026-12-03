@@ -242,7 +242,6 @@ function Hero() {
           <div className="lg:col-span-5">
             <Reveal delay={140}>
               <div className="border-2 border-washi bg-ink p-6 shadow-[8px_8px_0px_0px_var(--vermilion)] md:p-8">
-                {/* Blocco 1: Intestazione identitaria */}
                 <div className="flex items-center justify-between gap-4 border-b border-washi/20 pb-5">
                   <div>
                     <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-yamabuki">
@@ -255,7 +254,6 @@ function Hero() {
                   <HankoStamp text="GP" />
                 </div>
 
-                {/* Blocco 2: Evidenza di autorevolezza e risultati reali */}
                 <div className="border-b border-washi/20 py-6">
                   <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-vermilion">
                     TRACK RECORD &amp; IMPATTO
@@ -285,7 +283,6 @@ function Hero() {
                   </a>
                 </div>
 
-                {/* Blocco 3: Indice navigabile delle competenze */}
                 <div className="pt-6">
                   <p className="mb-3 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-washi/70">
                     AREE DI INTERVENTO
@@ -1152,13 +1149,8 @@ function Footer() {
               <p className="font-mono text-xs text-washi/70">Pescara, Italia · {CONTACT_EMAIL}</p>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-5">
-            <Link
-              to="/blog"
-              className="font-mono text-xs font-bold uppercase tracking-wider text-yamabuki hover:underline"
-            >
-              Blog
-            </Link>
+
+          <div className="flex items-center gap-5">
             {socialChannels.map(({ href, label, Icon }) => (
               <a
                 key={label}
@@ -1166,15 +1158,16 @@ function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="hover:text-yamabuki"
+                className="text-washi transition-colors hover:text-yamabuki"
               >
                 <Icon aria-hidden />
               </a>
             ))}
           </div>
+
           <a
             href="#top"
-            className="inline-flex items-center gap-2 font-mono text-sm font-bold uppercase tracking-wider hover:text-yamabuki"
+            className="inline-flex items-center gap-2 font-mono text-sm font-bold uppercase tracking-wider text-washi transition-colors hover:text-yamabuki"
           >
             <ArrowUp className="h-4 w-4" aria-hidden /> Torna su
           </a>
@@ -1182,14 +1175,17 @@ function Footer() {
 
         <div className="flex flex-col justify-between gap-4 border-t border-washi/15 pt-6 font-mono text-xs text-washi/70 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} {site.name} — Tutti i diritti riservati.</p>
-          <div className="flex flex-wrap items-center gap-5">
-            <Link to="/privacy-policy" className="hover:text-yamabuki hover:underline">
+          <nav aria-label="Link secondari" className="flex flex-wrap items-center gap-5">
+            <Link to="/blog" className="transition-colors hover:text-yamabuki hover:underline">
+              Blog
+            </Link>
+            <Link to="/privacy-policy" className="transition-colors hover:text-yamabuki hover:underline">
               Privacy Policy
             </Link>
-            <Link to="/cookie-policy" className="hover:text-yamabuki hover:underline">
+            <Link to="/cookie-policy" className="transition-colors hover:text-yamabuki hover:underline">
               Cookie Policy
             </Link>
-          </div>
+          </nav>
         </div>
       </div>
     </footer>
