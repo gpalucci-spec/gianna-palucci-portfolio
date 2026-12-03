@@ -57,6 +57,7 @@ export const navItems = [
   { id: "casi-studio", label: "Casi studio" },
   { id: "servizi", label: "Servizi" },
   { id: "speaker", label: "Speaker" },
+  { id: "blog", label: "Blog" },
   { id: "cv", label: "CV" },
   { id: "contatti", label: "Contatti" },
 ];
