@@ -23,7 +23,7 @@ import { caseStudies, type CaseStudy } from "@/data/caseStudies";
 import { experiences, cvPdfUrl } from "@/data/experiences";
 import { events, type SpeakerEvent } from "@/data/events";
 import { site, education, services, navItems } from "@/data/site";
-import portraitImg from "@/assets/gianna-palucci.jpg";
+import portraitImg from "../gianna-palucci.jpeg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
