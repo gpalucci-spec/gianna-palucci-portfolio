@@ -156,56 +156,24 @@ function Header() {
 }
 
 function Hero() {
+  const pillars = [
+    { num: "01", label: "Strategia" },
+    { num: "02", label: "Contenuti" },
+    { num: "03", label: "Meta Ads" },
+    { num: "04", label: "Analisi" },
+  ];
+
   return (
     <section
       id="top"
-      className="relative overflow-hidden border-b-2 border-ink bg-ink pt-28 pb-20 text-washi md:pt-36 md:pb-28"
+      className="border-b-2 border-ink bg-ink pt-32 pb-24 text-washi md:pt-40 md:pb-32"
     >
-      {/* Griglia architettonica sottile stile Neo-Tokyo */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.08]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, #F7F5F0 1px, transparent 1px), linear-gradient(to bottom, #F7F5F0 1px, transparent 1px)",
-          backgroundSize: "64px 64px",
-        }}
-      />
-
-      {/* Bagliore geometrico rosso vermiglio e cobalto */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-vermilion/20 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-cobalt/20 blur-3xl"
-      />
-
-      {/* Testo verticale decorativo giapponese sul margine destro */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-28 right-4 hidden select-none flex-col items-center gap-3 font-mono text-xs tracking-[0.35em] text-washi/30 xl:flex"
-        style={{ writingMode: "vertical-rl" }}
-      >
-        <span>ソーシャル戦略 • クリエイティブ • パフォーマンス</span>
-      </div>
-
-      <div className="relative z-10 mx-auto max-w-7xl px-5 md:px-8">
-        {/* Barra superiore di stato */}
-        <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-washi/20 pb-4 font-mono text-xs uppercase tracking-widest">
-          <div className="flex items-center gap-3">
-            <span className="inline-block h-2.5 w-2.5 bg-wasabi" aria-hidden="true" />
-            <span className="text-wasabi font-bold">SOCIAL-FIRST PORTFOLIO // 2026</span>
-          </div>
-          <span className="text-washi/70">ITALY — META ADS &amp; CONTENT DIRECTION</span>
-        </div>
-
-        {/* Griglia asimmetrica a 12 colonne: Spazio negativo ("Ma") intorno al nome */}
-        <div className="grid items-end gap-12 lg:grid-cols-12">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+          {/* Colonna principale (7 colonne): gerarchia tipografica netta e spazio negativo */}
           <div className="lg:col-span-7">
             <Reveal>
-              <div className="mb-6 inline-flex items-center gap-2 border border-yamabuki bg-yamabuki/10 px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-widest text-yamabuki">
+              <div className="mb-7 inline-flex items-center gap-2.5 border border-yamabuki bg-yamabuki/10 px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-widest text-yamabuki">
                 <span>[00]</span>
                 <span>{site.role}</span>
               </div>
@@ -213,7 +181,7 @@ function Hero() {
               <h1 className="text-washi">
                 Gianna
                 <br />
-                <span className="relative inline-block">
+                <span className="inline-block">
                   Palucci
                   <span className="text-vermilion">.</span>
                 </span>
@@ -240,53 +208,57 @@ function Hero() {
             </Reveal>
           </div>
 
-          {/* Colonna destra: Composizione grafica editoriale giapponese (nessun video sovrapposto) */}
+          {/* Colonna destra (5 colonne): composizione modernista giapponese a campiture piatte */}
           <div className="lg:col-span-5">
             <Reveal delay={140}>
-              <div className="relative border-2 border-washi/30 bg-ink p-6 shadow-[8px_8px_0px_0px_var(--vermilion)] md:p-8">
-                {/* Mirini di registro tipografico agli angoli */}
-                <span aria-hidden="true" className="absolute top-2 left-2 font-mono text-xs text-yamabuki">+</span>
-                <span aria-hidden="true" className="absolute top-2 right-2 font-mono text-xs text-yamabuki">+</span>
-                <span aria-hidden="true" className="absolute bottom-2 left-2 font-mono text-xs text-yamabuki">+</span>
-                <span aria-hidden="true" className="absolute bottom-2 right-2 font-mono text-xs text-yamabuki">+</span>
-
-                <div className="flex items-start justify-between gap-4 border-b border-washi/20 pb-5">
-                  <div>
-                    <p className="font-mono text-xs uppercase tracking-widest text-yamabuki">
-                      SPEC SHEET // FOCUS
-                    </p>
-                    <p className="mt-1 font-display text-xl font-bold text-washi">
-                      Metodo &amp; Impatto
-                    </p>
-                  </div>
+              <div className="border-2 border-washi bg-ink p-6 shadow-[8px_8px_0px_0px_var(--vermilion)] md:p-8">
+                <div className="flex items-center justify-between border-b-2 border-washi/20 pb-5">
+                  <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-yamabuki">
+                    {site.name}
+                  </span>
                   <HankoStamp text="GP" />
                 </div>
 
-                {/* Grafica vettoriale geometrica di ispirazione giapponese */}
-                <div className="my-6 flex items-center justify-between gap-4 border border-washi/15 bg-washi/5 p-4">
+                {/* Grafica geometrica pura ad alto impatto (campiture piatte) */}
+                <div className="my-6 border-2 border-washi/20 bg-ink p-4">
                   <svg
-                    viewBox="0 0 120 120"
-                    className="h-20 w-20 shrink-0"
+                    viewBox="0 0 320 200"
+                    className="h-auto w-full"
                     aria-hidden="true"
                   >
-                    <circle cx="60" cy="60" r="52" fill="none" stroke="#FFC800" strokeWidth="2" strokeDasharray="6 4" />
-                    <circle cx="60" cy="60" r="34" fill="#FF2E1A" />
-                    <line x1="60" y1="2" x2="60" y2="118" stroke="#F7F5F0" strokeWidth="1.5" />
-                    <line x1="2" y1="60" x2="118" y2="60" stroke="#F7F5F0" strokeWidth="1.5" />
-                    <rect x="48" y="48" width="24" height="24" fill="none" stroke="#0B0B10" strokeWidth="2.5" />
+                    <rect width="320" height="200" fill="#0B0B10" />
+                    <rect x="24" y="24" width="68" height="152" fill="#1A4BFF" />
+                    <circle cx="176" cy="100" r="68" fill="#FF2E1A" />
+                    <path
+                      d="M 108 176 A 68 68 0 0 1 244 176"
+                      fill="none"
+                      stroke="#FFC800"
+                      strokeWidth="10"
+                    />
+                    <line
+                      x1="24"
+                      y1="100"
+                      x2="296"
+                      y2="100"
+                      stroke="#F7F5F0"
+                      strokeWidth="3"
+                    />
+                    <rect x="272" y="24" width="24" height="24" fill="#FFC800" />
                   </svg>
-                  <div className="space-y-1.5 font-mono text-xs">
-                    <p className="font-bold text-yamabuki">01 / STRATEGIA SOCIAL</p>
-                    <p className="text-washi/85">02 / FORMATI REEL &amp; TIKTOK</p>
-                    <p className="text-washi/85">03 / META ADS &amp; FUNNEL</p>
-                    <p className="text-wasabi">04 / ANALISI &amp; CRESCITA</p>
-                  </div>
                 </div>
 
-                <div className="flex items-center justify-between font-mono text-xs text-washi/70">
-                  <span>EDITION 01 — TOKYO GRID</span>
-                  <span className="bg-cobalt px-2 py-0.5 font-bold text-washi">VERIFIED</span>
-                </div>
+                {/* I 4 pilastri reali dei servizi senza alcun testo finto */}
+                <ul className="grid grid-cols-2 gap-3 pt-1">
+                  {pillars.map((p) => (
+                    <li
+                      key={p.num}
+                      className="flex items-center gap-2.5 border border-washi/25 px-3 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-washi"
+                    >
+                      <span className="text-yamabuki">{p.num}</span>
+                      <span>{p.label}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </Reveal>
           </div>
@@ -330,7 +302,6 @@ function Results() {
           {reels.map((r, i) => (
             <Reveal key={r.id} delay={i * 120}>
               <article className="flex h-full flex-col border-2 border-ink bg-washi shadow-[6px_6px_0px_0px_var(--ink)] transition-transform hover:-translate-y-1">
-                {/* Barra tecnica superiore stile scheda giapponese */}
                 <div className="flex items-center justify-between border-b-2 border-ink bg-ink px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-washi">
                   <span className="flex items-center gap-2">
                     <span className="inline-block h-2 w-2 bg-vermilion" aria-hidden="true" />
@@ -339,7 +310,6 @@ function Results() {
                   <span className="truncate text-yamabuki">{r.client}</span>
                 </div>
 
-                {/* Contenitore Reel 9:16 nitido affiancato dai KPI */}
                 <div className="grid flex-1 grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] gap-4 p-4">
                   <div className="overflow-hidden border-2 border-ink bg-ink">
                     <ReelPlayer src={r.videoSrc} poster={r.poster} label={`Reel ${r.client}`} />
@@ -358,7 +328,7 @@ function Results() {
                       ))}
                     </div>
                     <div className="border-t-2 border-ink pt-3">
-                      <p className="font-mono text-[11px] uppercase tracking-wider text-cobalt font-bold">
+                      <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-cobalt">
                         CLIENTE
                       </p>
                       <p className="text-sm font-black">{r.client}</p>
