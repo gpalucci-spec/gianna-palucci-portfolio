@@ -42,12 +42,6 @@ export const certifications: CertificationItem[] = [
     issuer: "CIFAP Formazione",
     year: "2021",
   },
-  // Per aggiungere altri attestati da LinkedIn, duplica un blocco qui sotto:
-  // {
-  //   title: "Nome della certificazione",
-  //   issuer: "Ente emittente (es. Meta, Google, HubSpot)",
-  //   year: "2024",
-  // },
 ];
 
 export const services = [
