@@ -1,12 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { z } from "zod";
 import { toast } from "sonner";
-import { ArrowUp, Download, GraduationCap, Instagram, Linkedin, Menu, Mic, X } from "lucide-react";
+import {
+  ArrowUp,
+  ArrowUpRight,
+  Download,
+  GraduationCap,
+  Instagram,
+  Linkedin,
+  Mail,
+  Menu,
+  Mic,
+  X,
+} from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Reveal, Counter } from "@/components/site/motion";
 import { ReelPlayer } from "@/components/site/ReelPlayer";
-import { HeroBackground } from "@/components/site/HeroBackground";
 import { reels } from "@/data/reels";
 import { caseStudies, type CaseStudy } from "@/data/caseStudies";
 import { experiences, cvPdfUrl } from "@/data/experiences";
@@ -27,43 +37,115 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const btnPrimary =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-wine px-7 py-3.5 font-bold text-cream transition-all hover:-translate-y-0.5 hover:bg-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-coral";
+const CONTACT_EMAIL = "giannapalucci88@gmail.com";
 
-function SectionTitle({ kicker, title, dark = false }: { kicker: string; title: string; dark?: boolean }) {
+const btnVermilion =
+  "inline-flex items-center justify-center gap-2 border-2 border-ink bg-vermilion px-7 py-3.5 font-bold uppercase tracking-wider text-washi shadow-[4px_4px_0px_0px_var(--ink)] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_var(--ink)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-cobalt";
+
+function HankoStamp({ text = "GP", size = "md" }: { text?: string; size?: "sm" | "md" }) {
+  const dims = size === "sm" ? "h-8 w-8 text-xs" : "h-12 w-12 text-base";
+  return (
+    <span
+      aria-hidden="true"
+      className={`inline-flex shrink-0 -rotate-3 select-none items-center justify-center border-2 border-vermilion bg-vermilion font-display font-black tracking-tighter text-washi ${dims}`}
+    >
+      {text}
+    </span>
+  );
+}
+
+function SectionTitle({
+  index,
+  kicker,
+  title,
+  dark = false,
+}: {
+  index: string;
+  kicker: string;
+  title: string;
+  dark?: boolean;
+}) {
   return (
     <Reveal className="mb-12 md:mb-16">
-      <p className={`mb-3 text-sm font-bold uppercase tracking-[0.2em] ${dark ? "text-mustard" : "text-wine"}`}>{kicker}</p>
-      <h2 className="text-4xl font-black leading-[1.05] md:text-6xl">{title}</h2>
+      <div className="mb-4 flex flex-wrap items-center gap-3">
+        <span
+          className={`inline-block border px-2.5 py-0.5 font-mono text-xs font-bold tracking-widest ${
+            dark
+              ? "border-yamabuki bg-yamabuki text-ink"
+              : "border-ink bg-ink text-yamabuki"
+          }`}
+        >
+          [{index}]
+        </span>
+        <p
+          className={`font-mono text-xs font-bold uppercase tracking-[0.22em] ${
+            dark ? "text-yamabuki" : "text-vermilion"
+          }`}
+        >
+          {kicker}
+        </p>
+      </div>
+      <h2 className="text-4xl font-black leading-[1.03] md:text-6xl">{title}</h2>
     </Reveal>
   );
 }
 
 function Header() {
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-cream/95 backdrop-blur-sm">
+    <header className="fixed inset-x-0 top-0 z-50 border-b-2 border-ink bg-washi/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-8">
-        <a href="#top" className="font-display text-xl font-bold text-ink">{site.name}</a>
+        <a href="#top" className="flex items-center gap-3 font-display text-lg font-bold tracking-tight text-ink">
+          <HankoStamp size="sm" />
+          <span>{site.name}</span>
+        </a>
         <nav className="hidden lg:block" aria-label="Principale">
-          <ul className="flex gap-6 text-sm font-medium">
-            {navItems.map((n) => (
+          <ul className="flex items-center gap-6 text-sm font-bold uppercase tracking-wider">
+            {navItems.map((n, i) => (
               <li key={n.id}>
-                <a href={`#${n.id}`} className="underline-offset-8 decoration-coral decoration-2 hover:underline">{n.label}</a>
+                <a
+                  href={`#${n.id}`}
+                  className="inline-flex items-center gap-1.5 py-2 underline-offset-8 decoration-vermilion decoration-2 hover:text-vermilion hover:underline"
+                >
+                  <span className="font-mono text-[11px] text-cobalt">0{i + 1}</span>
+                  <span>{n.label}</span>
+                </a>
               </li>
             ))}
           </ul>
         </nav>
-        <button className="lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? "Chiudi menu" : "Apri menu"}>
-          {open ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
+        <button
+          type="button"
+          className="-mr-2 flex h-11 w-11 items-center justify-center border-2 border-ink bg-yamabuki text-ink lg:hidden"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-controls="menu-mobile"
+          aria-label={open ? "Chiudi menu" : "Apri menu"}
+        >
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </div>
       {open && (
-        <nav className="border-t border-border bg-cream lg:hidden" aria-label="Mobile">
-          <ul className="flex flex-col px-5 py-4">
-            {navItems.map((n) => (
+        <nav id="menu-mobile" className="border-t-2 border-ink bg-washi lg:hidden" aria-label="Mobile">
+          <ul className="flex flex-col divide-y divide-ink/15 px-5 py-2">
+            {navItems.map((n, i) => (
               <li key={n.id}>
-                <a href={`#${n.id}`} onClick={() => setOpen(false)} className="block py-3 font-display text-2xl font-bold">{n.label}</a>
+                <a
+                  href={`#${n.id}`}
+                  onClick={() => setOpen(false)}
+                  className="flex items-center justify-between py-3.5 font-display text-xl font-bold"
+                >
+                  <span>{n.label}</span>
+                  <span className="font-mono text-xs text-vermilion">[0{i + 1}]</span>
+                </a>
               </li>
             ))}
           </ul>
@@ -75,40 +157,213 @@ function Header() {
 
 function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden bg-ink pt-32 pb-24 text-cream md:pt-44 md:pb-36">
-      <HeroBackground />
-      <div className="relative mx-auto max-w-7xl px-5 md:px-8">
-        <Reveal>
-          <p className="mb-6 inline-block rounded-full bg-ink px-4 py-1.5 text-sm font-bold text-butter">{site.role}</p>
-          <h1 className="text-6xl font-black leading-[1.05] sm:text-7xl md:text-[9rem]">
-            Gianna<br />Palucci.
-          </h1>
-          <p className="mt-8 max-w-xl text-xl md:text-2xl">{site.tagline}</p>
-          <a href="#contatti" className={`${btnPrimary} mt-10 text-lg hover:bg-wine`}>Contattami</a>
-        </Reveal>
+    <section
+      id="top"
+      className="relative overflow-hidden border-b-2 border-ink bg-ink pt-28 pb-20 text-washi md:pt-36 md:pb-28"
+    >
+      {/* Griglia architettonica sottile stile Neo-Tokyo */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.08]"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, #F7F5F0 1px, transparent 1px), linear-gradient(to bottom, #F7F5F0 1px, transparent 1px)",
+          backgroundSize: "64px 64px",
+        }}
+      />
+
+      {/* Bagliore geometrico rosso vermiglio e cobalto */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-vermilion/20 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-cobalt/20 blur-3xl"
+      />
+
+      {/* Testo verticale decorativo giapponese sul margine destro */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-28 right-4 hidden select-none flex-col items-center gap-3 font-mono text-xs tracking-[0.35em] text-washi/30 xl:flex"
+        style={{ writingMode: "vertical-rl" }}
+      >
+        <span>ソーシャル戦略 • クリエイティブ • パフォーマンス</span>
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-7xl px-5 md:px-8">
+        {/* Barra superiore di stato */}
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-washi/20 pb-4 font-mono text-xs uppercase tracking-widest">
+          <div className="flex items-center gap-3">
+            <span className="inline-block h-2.5 w-2.5 bg-wasabi" aria-hidden="true" />
+            <span className="text-wasabi font-bold">SOCIAL-FIRST PORTFOLIO // 2026</span>
+          </div>
+          <span className="text-washi/70">ITALY — META ADS &amp; CONTENT DIRECTION</span>
+        </div>
+
+        {/* Griglia asimmetrica a 12 colonne: Spazio negativo ("Ma") intorno al nome */}
+        <div className="grid items-end gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <Reveal>
+              <div className="mb-6 inline-flex items-center gap-2 border border-yamabuki bg-yamabuki/10 px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-widest text-yamabuki">
+                <span>[00]</span>
+                <span>{site.role}</span>
+              </div>
+
+              <h1 className="text-washi">
+                Gianna
+                <br />
+                <span className="relative inline-block">
+                  Palucci
+                  <span className="text-vermilion">.</span>
+                </span>
+              </h1>
+
+              <p className="mt-8 max-w-xl border-l-4 border-vermilion pl-5 text-lg leading-relaxed text-washi/90 md:text-2xl">
+                {site.tagline}
+              </p>
+
+              <div className="mt-10 flex flex-wrap items-center gap-4">
+                <a
+                  href="#contatti"
+                  className="inline-flex items-center justify-center gap-2 border-2 border-vermilion bg-vermilion px-7 py-4 text-base font-bold uppercase tracking-wider text-washi shadow-[5px_5px_0px_0px_var(--yamabuki)] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0px_0px_var(--yamabuki)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-yamabuki"
+                >
+                  Contattami <ArrowUpRight className="h-5 w-5" aria-hidden />
+                </a>
+                <a
+                  href="#risultati"
+                  className="inline-flex items-center justify-center gap-2 border-2 border-washi/40 bg-transparent px-7 py-4 text-base font-bold uppercase tracking-wider text-washi transition-colors hover:border-yamabuki hover:text-yamabuki"
+                >
+                  Vedi i risultati
+                </a>
+              </div>
+            </Reveal>
+          </div>
+
+          {/* Colonna destra: Composizione grafica editoriale giapponese (nessun video sovrapposto) */}
+          <div className="lg:col-span-5">
+            <Reveal delay={140}>
+              <div className="relative border-2 border-washi/30 bg-ink p-6 shadow-[8px_8px_0px_0px_var(--vermilion)] md:p-8">
+                {/* Mirini di registro tipografico agli angoli */}
+                <span aria-hidden="true" className="absolute top-2 left-2 font-mono text-xs text-yamabuki">+</span>
+                <span aria-hidden="true" className="absolute top-2 right-2 font-mono text-xs text-yamabuki">+</span>
+                <span aria-hidden="true" className="absolute bottom-2 left-2 font-mono text-xs text-yamabuki">+</span>
+                <span aria-hidden="true" className="absolute bottom-2 right-2 font-mono text-xs text-yamabuki">+</span>
+
+                <div className="flex items-start justify-between gap-4 border-b border-washi/20 pb-5">
+                  <div>
+                    <p className="font-mono text-xs uppercase tracking-widest text-yamabuki">
+                      SPEC SHEET // FOCUS
+                    </p>
+                    <p className="mt-1 font-display text-xl font-bold text-washi">
+                      Metodo &amp; Impatto
+                    </p>
+                  </div>
+                  <HankoStamp text="GP" />
+                </div>
+
+                {/* Grafica vettoriale geometrica di ispirazione giapponese */}
+                <div className="my-6 flex items-center justify-between gap-4 border border-washi/15 bg-washi/5 p-4">
+                  <svg
+                    viewBox="0 0 120 120"
+                    className="h-20 w-20 shrink-0"
+                    aria-hidden="true"
+                  >
+                    <circle cx="60" cy="60" r="52" fill="none" stroke="#FFC800" strokeWidth="2" strokeDasharray="6 4" />
+                    <circle cx="60" cy="60" r="34" fill="#FF2E1A" />
+                    <line x1="60" y1="2" x2="60" y2="118" stroke="#F7F5F0" strokeWidth="1.5" />
+                    <line x1="2" y1="60" x2="118" y2="60" stroke="#F7F5F0" strokeWidth="1.5" />
+                    <rect x="48" y="48" width="24" height="24" fill="none" stroke="#0B0B10" strokeWidth="2.5" />
+                  </svg>
+                  <div className="space-y-1.5 font-mono text-xs">
+                    <p className="font-bold text-yamabuki">01 / STRATEGIA SOCIAL</p>
+                    <p className="text-washi/85">02 / FORMATI REEL &amp; TIKTOK</p>
+                    <p className="text-washi/85">03 / META ADS &amp; FUNNEL</p>
+                    <p className="text-wasabi">04 / ANALISI &amp; CRESCITA</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between font-mono text-xs text-washi/70">
+                  <span>EDITION 01 — TOKYO GRID</span>
+                  <span className="bg-cobalt px-2 py-0.5 font-bold text-washi">VERIFIED</span>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
+function KineticTicker() {
+  const items = [
+    "SOCIAL MEDIA STRATEGY",
+    "REELS & TIKTOK NATIVE",
+    "META ADS PERFORMANCE",
+    "CREATIVE DIRECTION",
+    "DATA & ANALYTICS",
+  ];
+  return (
+    <div
+      aria-hidden="true"
+      className="marquee overflow-hidden border-b-2 border-ink bg-yamabuki py-3.5 text-ink"
+    >
+      <div className="marquee-track flex w-max items-center gap-8 whitespace-nowrap font-display text-sm font-black uppercase tracking-wider md:text-base">
+        {[...items, ...items].map((label, idx) => (
+          <span key={idx} className="inline-flex items-center gap-8">
+            <span>{label}</span>
+            <span className="inline-block h-3 w-3 rotate-45 bg-vermilion" />
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Results() {
   return (
-    <section id="risultati" className="bg-wine py-24 text-cream md:py-32">
+    <section id="risultati" className="border-b-2 border-ink bg-washi py-24 text-ink md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <SectionTitle kicker="Risultati in evidenza" title="Numeri che parlano." dark />
+        <SectionTitle index="01" kicker="Risultati in evidenza" title="Numeri che parlano." />
         <div className="grid gap-8 lg:grid-cols-3">
           {reels.map((r, i) => (
             <Reveal key={r.id} delay={i * 120}>
-              <article className="grid h-full grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-5 rounded-3xl bg-ink/40 p-5 transition-transform hover:-translate-y-1">
-                <ReelPlayer src={r.videoSrc} poster={r.poster} label={`Reel ${r.client}`} />
-                <div className="flex min-w-0 flex-col justify-center gap-6">
-                  {r.metrics.map((m, j) => (
-                    <div key={j} className="min-w-0">
-                      <p className="break-words font-display text-3xl font-black text-mustard md:text-4xl"><Counter value={m.value} /></p>
-                      <p className="text-sm">{m.label}</p>
+              <article className="flex h-full flex-col border-2 border-ink bg-washi shadow-[6px_6px_0px_0px_var(--ink)] transition-transform hover:-translate-y-1">
+                {/* Barra tecnica superiore stile scheda giapponese */}
+                <div className="flex items-center justify-between border-b-2 border-ink bg-ink px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-washi">
+                  <span className="flex items-center gap-2">
+                    <span className="inline-block h-2 w-2 bg-vermilion" aria-hidden="true" />
+                    REEL 0{i + 1}
+                  </span>
+                  <span className="truncate text-yamabuki">{r.client}</span>
+                </div>
+
+                {/* Contenitore Reel 9:16 nitido affiancato dai KPI */}
+                <div className="grid flex-1 grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] gap-4 p-4">
+                  <div className="overflow-hidden border-2 border-ink bg-ink">
+                    <ReelPlayer src={r.videoSrc} poster={r.poster} label={`Reel ${r.client}`} />
+                  </div>
+                  <div className="flex min-w-0 flex-col justify-between gap-4 py-1">
+                    <div className="space-y-4">
+                      {r.metrics.map((m, j) => (
+                        <div key={j} className="min-w-0 border-l-4 border-vermilion pl-3">
+                          <p className="break-words font-display font-black text-ink">
+                            <Counter value={m.value} />
+                          </p>
+                          <p className="mt-0.5 text-xs font-bold uppercase tracking-wide text-ink/75">
+                            {m.label}
+                          </p>
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                  <p className="border-t border-cream/30 pt-3 text-sm font-bold">{r.client}</p>
+                    <div className="border-t-2 border-ink pt-3">
+                      <p className="font-mono text-[11px] uppercase tracking-wider text-cobalt font-bold">
+                        CLIENTE
+                      </p>
+                      <p className="text-sm font-black">{r.client}</p>
+                    </div>
+                  </div>
                 </div>
               </article>
             </Reveal>
@@ -121,20 +376,38 @@ function Results() {
 
 function About() {
   return (
-    <section id="chi-sono" className="py-24 md:py-32">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 md:grid-cols-2 md:px-8">
-        <Reveal>
-          <div className="flex aspect-[4/5] items-center justify-center rounded-3xl border-2 border-dashed border-ink/40 bg-mustard text-lg font-bold">[FOTO]</div>
-        </Reveal>
-        <div>
-          <SectionTitle kicker="Chi sono" title="Strategia, creatività, dati." />
-          <Reveal><p className="text-lg leading-relaxed">{site.bio}</p></Reveal>
+    <section id="chi-sono" className="border-b-2 border-ink bg-washi py-24 md:py-32">
+      <div className="mx-auto grid max-w-7xl items-start gap-12 px-5 md:grid-cols-12 md:px-8">
+        <div className="md:col-span-5">
+          <Reveal>
+            <div className="relative border-2 border-ink bg-yamabuki p-3 shadow-[8px_8px_0px_0px_var(--vermilion)]">
+              <div className="flex aspect-[4/5] flex-col items-center justify-center border-2 border-dashed border-ink bg-washi p-6 text-center">
+                <HankoStamp text="GP" />
+                <p className="mt-4 font-mono text-sm font-bold uppercase tracking-widest text-ink">
+                  [FOTO RITRATTO]
+                </p>
+                <p className="mt-1 text-xs text-ink/70">Formato consigliato 4:5</p>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+
+        <div className="md:col-span-7">
+          <SectionTitle index="02" kicker="Chi sono" title="Strategia, creatività, dati." />
+          <Reveal>
+            <p className="text-lg leading-relaxed text-ink/90">{site.bio}</p>
+          </Reveal>
           <Reveal delay={150}>
-            <div className="mt-10 rounded-3xl bg-olive p-7 text-ink">
-              <h3 className="mb-5 flex items-center gap-2 text-2xl font-bold"><GraduationCap aria-hidden /> Formazione</h3>
-              <ul className="space-y-4">
+            <div className="mt-10 border-2 border-ink bg-cobalt p-7 text-washi shadow-[6px_6px_0px_0px_var(--ink)]">
+              <h3 className="mb-5 flex items-center gap-2.5 text-2xl font-black uppercase tracking-tight">
+                <GraduationCap className="h-6 w-6 text-yamabuki" aria-hidden /> Formazione
+              </h3>
+              <ul className="divide-y divide-washi/20">
                 {education.map((e) => (
-                  <li key={e.title}><p className="font-bold">{e.title}</p><p>{e.school}</p></li>
+                  <li key={e.title} className="py-3.5 first:pt-0 last:pb-0">
+                    <p className="font-bold text-yamabuki">{e.title}</p>
+                    <p className="text-sm text-washi/90">{e.school}</p>
+                  </li>
                 ))}
               </ul>
             </div>
@@ -148,43 +421,83 @@ function About() {
 function Cases() {
   const [active, setActive] = useState<CaseStudy | null>(null);
   return (
-    <section id="casi-studio" className="bg-butter py-24 md:py-32">
+    <section id="casi-studio" className="border-b-2 border-ink bg-yamabuki py-24 text-ink md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <SectionTitle kicker="Casi studio" title="Progetti, dall'idea al risultato." />
-        <div className="grid gap-6 sm:grid-cols-2">
+        <SectionTitle index="03" kicker="Casi studio" title="Progetti, dall'idea al risultato." />
+        <div className="grid gap-8 sm:grid-cols-2">
           {caseStudies.map((c, i) => (
             <Reveal key={c.id} delay={(i % 2) * 120}>
-              <button onClick={() => setActive(c)} className="group block w-full overflow-hidden rounded-3xl bg-cream text-left transition-all hover:-translate-y-1 hover:shadow-xl focus-visible:outline-3 focus-visible:outline-coral">
+              <button
+                type="button"
+                onClick={() => setActive(c)}
+                className="group flex h-full w-full flex-col overflow-hidden border-2 border-ink bg-washi text-left shadow-[6px_6px_0px_0px_var(--ink)] transition-all hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[10px_10px_0px_0px_var(--vermilion)] focus-visible:outline-3 focus-visible:outline-cobalt"
+              >
                 {c.image ? (
-                  <img src={c.image} alt={c.title} loading="lazy" className="aspect-[16/10] w-full object-cover" />
+                  <img
+                    src={c.image}
+                    alt={c.title}
+                    loading="lazy"
+                    className="aspect-[16/10] w-full border-b-2 border-ink object-cover"
+                  />
                 ) : (
-                  <div className="flex aspect-[16/10] items-center justify-center bg-mustard font-bold transition-colors group-hover:bg-coral">[IMMAGINE]</div>
+                  <div className="flex aspect-[16/10] w-full items-center justify-center border-b-2 border-ink bg-ink font-mono text-sm font-bold uppercase tracking-widest text-yamabuki transition-colors group-hover:bg-vermilion group-hover:text-washi">
+                    [CASE 0{i + 1} // IMMAGINE]
+                  </div>
                 )}
-                <div className="p-6">
-                  <p className="text-sm font-bold uppercase tracking-wider text-wine">{c.sector}</p>
-                  <h3 className="mt-2 text-2xl font-bold">{c.title}</h3>
-                  <p className="mt-3"><span className="font-bold">Obiettivo:</span> {c.goal}</p>
-                  <p className="mt-1"><span className="font-bold">Risultato:</span> {c.result}</p>
-                  <p className="mt-4 font-bold text-wine underline decoration-coral decoration-2 underline-offset-4">Leggi il caso →</p>
+                <div className="flex flex-1 flex-col justify-between p-6">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="bg-cobalt px-2.5 py-0.5 font-mono text-xs font-bold uppercase tracking-wider text-washi">
+                        {c.sector}
+                      </span>
+                      <span className="font-mono text-xs font-bold text-ink/60">0{i + 1}</span>
+                    </div>
+                    <h3 className="mt-3 text-2xl font-black">{c.title}</h3>
+                    <p className="mt-3 text-sm">
+                      <span className="font-bold">Obiettivo:</span> {c.goal}
+                    </p>
+                    <p className="mt-1 text-sm">
+                      <span className="font-bold">Risultato:</span> {c.result}
+                    </p>
+                  </div>
+                  <p className="mt-6 inline-flex items-center gap-1.5 font-mono text-sm font-bold uppercase tracking-wider text-vermilion group-hover:underline">
+                    Leggi il caso <ArrowUpRight className="h-4 w-4" aria-hidden />
+                  </p>
                 </div>
               </button>
             </Reveal>
           ))}
         </div>
       </div>
+
       <Dialog open={active !== null} onOpenChange={(o) => !o && setActive(null)}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto bg-cream sm:max-w-xl">
+        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-none border-2 border-ink bg-washi shadow-[8px_8px_0px_0px_var(--vermilion)] sm:max-w-xl">
           {active && (
             <>
               <DialogHeader>
-                <p className="text-sm font-bold uppercase tracking-wider text-wine">{active.sector}</p>
-                <DialogTitle className="font-display text-3xl">{active.title}</DialogTitle>
+                <p className="inline-block w-fit bg-cobalt px-2.5 py-0.5 font-mono text-xs font-bold uppercase tracking-wider text-washi">
+                  {active.sector}
+                </p>
+                <DialogTitle className="mt-2 font-display text-3xl font-black">{active.title}</DialogTitle>
                 <DialogDescription className="sr-only">Dettagli del caso studio</DialogDescription>
               </DialogHeader>
-              <div className="space-y-5">
-                <div><h4 className="text-xl font-bold">Obiettivo</h4><p>{active.goal}</p></div>
-                <div><h4 className="text-xl font-bold">Strategia</h4><p>{active.strategy}</p></div>
-                <div><h4 className="text-xl font-bold">Risultati</h4><ul className="list-disc pl-5">{active.results.map((r, i) => <li key={i}>{r}</li>)}</ul></div>
+              <div className="space-y-5 border-t-2 border-ink pt-4">
+                <div>
+                  <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-vermilion">Obiettivo</h4>
+                  <p className="mt-1">{active.goal}</p>
+                </div>
+                <div>
+                  <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-vermilion">Strategia</h4>
+                  <p className="mt-1">{active.strategy}</p>
+                </div>
+                <div>
+                  <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-vermilion">Risultati</h4>
+                  <ul className="mt-1 list-disc space-y-1 pl-5">
+                    {active.results.map((r, i) => (
+                      <li key={i}>{r}</li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </>
           )}
@@ -196,16 +509,24 @@ function Cases() {
 
 function Services() {
   return (
-    <section id="servizi" className="bg-ink py-24 text-cream md:py-32">
+    <section id="servizi" className="border-b-2 border-ink bg-ink py-24 text-washi md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <SectionTitle kicker="Servizi" title="Come posso aiutarti." dark />
+        <SectionTitle index="04" kicker="Servizi" title="Come posso aiutarti." dark />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((s, i) => (
             <Reveal key={s.n} delay={i * 100}>
-              <div className="h-full rounded-3xl border-2 border-cream/20 p-7 transition-all hover:-translate-y-1 hover:border-coral">
-                <p className="font-display text-6xl font-black text-mustard">{s.n}</p>
-                <h3 className="mt-6 text-2xl font-bold">{s.title}</h3>
-                <p className="mt-3">{s.text}</p>
+              <div className="flex h-full flex-col justify-between border-2 border-washi/25 bg-ink p-7 transition-all hover:-translate-y-1 hover:border-yamabuki hover:shadow-[6px_6px_0px_0px_var(--vermilion)]">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <p className="font-display text-5xl font-black text-yamabuki">{s.n}</p>
+                    <span className="h-3 w-3 bg-vermilion" aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-6 text-2xl font-black text-washi">{s.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-washi/85">{s.text}</p>
+                </div>
+                <p className="mt-6 border-t border-washi/15 pt-3 font-mono text-[11px] uppercase tracking-widest text-wasabi">
+                  MODULE // {s.n}
+                </p>
               </div>
             </Reveal>
           ))}
@@ -217,21 +538,32 @@ function Services() {
 
 function Speaker() {
   return (
-    <section id="speaker" className="py-24 md:py-32">
+    <section id="speaker" className="border-b-2 border-ink bg-washi py-24 text-ink md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <SectionTitle kicker="Speaker" title="Sul palco." />
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <SectionTitle index="05" kicker="Speaker" title="Sul palco." />
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {events.map((e, i) => (
             <Reveal key={i} delay={i * 100}>
-              <article className="overflow-hidden rounded-3xl bg-mustard transition-transform hover:-translate-y-1">
+              <article className="flex h-full flex-col overflow-hidden border-2 border-ink bg-washi shadow-[6px_6px_0px_0px_var(--ink)] transition-transform hover:-translate-y-1">
                 {e.photo ? (
-                  <img src={e.photo} alt={e.name} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                  <img
+                    src={e.photo}
+                    alt={e.name}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full border-b-2 border-ink object-cover"
+                  />
                 ) : (
-                  <div className="flex aspect-[4/3] items-center justify-center border-b-2 border-dashed border-ink/30 bg-butter font-bold">[FOTO EVENTO]</div>
+                  <div className="flex aspect-[4/3] items-center justify-center border-b-2 border-ink bg-yamabuki font-mono text-sm font-bold uppercase tracking-widest text-ink">
+                    [FOTO EVENTO 0{i + 1}]
+                  </div>
                 )}
                 <div className="p-6">
-                  <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider"><Mic className="h-4 w-4" aria-hidden /> {e.name}{e.date ? ` · ${e.date}` : ""}</p>
-                  <h3 className="mt-3 text-2xl font-bold">{e.talk}</h3>
+                  <p className="inline-flex items-center gap-2 bg-vermilion px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-washi">
+                    <Mic className="h-3.5 w-3.5" aria-hidden />
+                    {e.name}
+                    {e.date ? ` · ${e.date}` : ""}
+                  </p>
+                  <h3 className="mt-4 text-2xl font-black">{e.talk}</h3>
                 </div>
               </article>
             </Reveal>
@@ -244,24 +576,33 @@ function Speaker() {
 
 function Cv() {
   return (
-    <section id="cv" className="bg-wine py-24 text-cream md:py-32">
+    <section id="cv" className="border-b-2 border-ink bg-ink py-24 text-washi md:py-32">
       <div className="mx-auto max-w-4xl px-5 md:px-8">
-        <SectionTitle kicker="CV" title="Esperienze." dark />
-        <ol className="relative border-l-2 border-mustard">
+        <SectionTitle index="06" kicker="CV" title="Esperienze." dark />
+        <ol className="relative border-l-2 border-vermilion">
           {experiences.map((x, i) => (
             <li key={i} className="mb-12 ml-8 last:mb-0">
               <Reveal delay={i * 100}>
-                <span aria-hidden className="absolute -left-[9px] mt-2 h-4 w-4 rounded-full bg-mustard" />
-                <p className="font-bold text-mustard">{x.years}</p>
-                <h3 className="mt-1 text-2xl font-bold">{x.role}</h3>
-                <p className="font-medium">{x.company}</p>
-                {x.description && <p className="mt-2">{x.description}</p>}
+                <span
+                  aria-hidden
+                  className="absolute -left-[9px] mt-1.5 h-4 w-4 border-2 border-ink bg-yamabuki"
+                />
+                <p className="font-mono text-sm font-bold uppercase tracking-wider text-yamabuki">
+                  {x.years}
+                </p>
+                <h3 className="mt-1 text-2xl font-black text-washi">{x.role}</h3>
+                <p className="font-bold text-wasabi">{x.company}</p>
+                {x.description && <p className="mt-2 text-washi/85">{x.description}</p>}
               </Reveal>
             </li>
           ))}
         </ol>
         <Reveal className="mt-14">
-          <a href={cvPdfUrl} className="inline-flex items-center gap-2 rounded-full bg-mustard px-7 py-3.5 font-bold text-ink transition-all hover:-translate-y-0.5 hover:bg-butter">
+          <a
+            href={cvPdfUrl}
+            download
+            className="inline-flex items-center gap-2 border-2 border-yamabuki bg-yamabuki px-7 py-3.5 font-bold uppercase tracking-wider text-ink shadow-[5px_5px_0px_0px_var(--vermilion)] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0px_0px_var(--vermilion)]"
+          >
             <Download className="h-5 w-5" aria-hidden /> Scarica il CV (PDF)
           </a>
         </Reveal>
@@ -279,50 +620,113 @@ const contactSchema = z.object({
 
 function Contact() {
   const [errors, setErrors] = useState<Record<string, string>>({});
+
   const onSubmit = (ev: FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
     const fd = new FormData(ev.currentTarget);
     const res = contactSchema.safeParse({
-      name: fd.get("name"), email: fd.get("email"), message: fd.get("message"), privacy: fd.get("privacy") === "on",
+      name: fd.get("name"),
+      email: fd.get("email"),
+      message: fd.get("message"),
+      privacy: fd.get("privacy") === "on",
     });
     if (!res.success) {
       const e: Record<string, string> = {};
-      for (const issue of res.error.issues) { const k = String(issue.path[0]); e[k] ??= issue.message; }
+      for (const issue of res.error.issues) {
+        const k = String(issue.path[0]);
+        e[k] ??= issue.message;
+      }
       setErrors(e);
       return;
     }
     setErrors({});
-    ev.currentTarget.reset();
-    toast.success("Grazie! Il tuo messaggio è pronto. [INVIO DA COLLEGARE]");
+    const { name, email, message } = res.data;
+    const subject = encodeURIComponent(`Contatto dal sito: ${name}`);
+    const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    toast.success("Ho aperto il tuo programma di posta con il messaggio già pronto!");
   };
-  const field = "mt-2 w-full rounded-xl border-2 border-ink/30 bg-cream px-4 py-3 outline-hidden focus:border-wine";
-  const err = (k: string) => errors[k] && <p className="mt-1 text-sm font-bold text-wine" role="alert">{errors[k]}</p>;
+
+  const field =
+    "mt-2 w-full border-2 border-ink bg-washi px-4 py-3 outline-hidden focus:border-vermilion focus:bg-white";
+  const err = (k: string) =>
+    errors[k] && (
+      <p className="mt-1 text-sm font-bold text-vermilion" role="alert">
+        {errors[k]}
+      </p>
+    );
+
   return (
-    <section id="contatti" className="bg-butter py-24 md:py-32">
+    <section id="contatti" className="bg-washi py-24 text-ink md:py-32">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 md:grid-cols-2 md:px-8">
         <div>
-          <SectionTitle kicker="Contatti" title="Lavoriamo insieme." />
+          <SectionTitle index="07" kicker="Contatti" title="Lavoriamo insieme." />
           <Reveal>
             <p className="text-lg">Raccontami il tuo progetto: ti rispondo al più presto.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={site.linkedin} className="inline-flex items-center gap-2 rounded-full border-2 border-ink px-5 py-2.5 font-bold transition-colors hover:bg-ink hover:text-cream"><Linkedin className="h-5 w-5" aria-hidden /> LinkedIn</a>
-              <a href={site.instagram} className="inline-flex items-center gap-2 rounded-full border-2 border-ink px-5 py-2.5 font-bold transition-colors hover:bg-ink hover:text-cream"><Instagram className="h-5 w-5" aria-hidden /> Instagram</a>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="inline-flex items-center gap-2 border-2 border-ink bg-yamabuki px-5 py-3 font-bold text-ink shadow-[4px_4px_0px_0px_var(--ink)] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5"
+              >
+                <Mail className="h-5 w-5" aria-hidden /> {CONTACT_EMAIL}
+              </a>
+              <a
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border-2 border-ink bg-washi px-5 py-3 font-bold text-ink shadow-[4px_4px_0px_0px_var(--ink)] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-cobalt hover:text-washi"
+              >
+                <Linkedin className="h-5 w-5" aria-hidden /> LinkedIn
+              </a>
+              <a
+                href={site.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border-2 border-ink bg-washi px-5 py-3 font-bold text-ink shadow-[4px_4px_0px_0px_var(--ink)] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-vermilion hover:text-washi"
+              >
+                <Instagram className="h-5 w-5" aria-hidden /> Instagram
+              </a>
             </div>
           </Reveal>
         </div>
+
         <Reveal>
-          <form onSubmit={onSubmit} noValidate className="space-y-5 rounded-3xl bg-cream p-6 md:p-8">
-            <div><label htmlFor="name" className="font-bold">Nome</label><input id="name" name="name" maxLength={100} className={field} />{err("name")}</div>
-            <div><label htmlFor="email" className="font-bold">Email</label><input id="email" name="email" type="email" maxLength={255} className={field} />{err("email")}</div>
-            <div><label htmlFor="message" className="font-bold">Messaggio</label><textarea id="message" name="message" rows={5} maxLength={2000} className={field} />{err("message")}</div>
+          <form
+            onSubmit={onSubmit}
+            noValidate
+            className="space-y-5 border-2 border-ink bg-washi p-6 shadow-[8px_8px_0px_0px_var(--ink)] md:p-8"
+          >
             <div>
-              <label className="flex items-start gap-3">
-                <input type="checkbox" name="privacy" required className="mt-1 h-5 w-5 accent-wine" />
-                <span>Ho letto e accetto l'informativa privacy [LINK INFORMATIVA] *</span>
+              <label htmlFor="name" className="font-mono text-xs font-bold uppercase tracking-wider">
+                Nome
+              </label>
+              <input id="name" name="name" maxLength={100} className={field} />
+              {err("name")}
+            </div>
+            <div>
+              <label htmlFor="email" className="font-mono text-xs font-bold uppercase tracking-wider">
+                Email
+              </label>
+              <input id="email" name="email" type="email" maxLength={255} className={field} />
+              {err("email")}
+            </div>
+            <div>
+              <label htmlFor="message" className="font-mono text-xs font-bold uppercase tracking-wider">
+                Messaggio
+              </label>
+              <textarea id="message" name="message" rows={5} maxLength={2000} className={field} />
+              {err("message")}
+            </div>
+            <div>
+              <label className="flex items-start gap-3 text-sm">
+                <input type="checkbox" name="privacy" required className="mt-1 h-5 w-5 accent-vermilion" />
+                <span>Ho letto e accetto l&apos;informativa privacy *</span>
               </label>
               {err("privacy")}
             </div>
-            <button type="submit" className={`${btnPrimary} w-full`}>Invia messaggio</button>
+            <button type="submit" className={`${btnVermilion} w-full`}>
+              Invia messaggio
+            </button>
           </form>
         </Reveal>
       </div>
@@ -332,14 +736,38 @@ function Contact() {
 
 function Footer() {
   return (
-    <footer className="bg-ink py-12 text-cream">
+    <footer className="border-t-2 border-ink bg-ink py-12 text-washi">
       <div className="mx-auto flex max-w-7xl flex-col items-start gap-6 px-5 sm:flex-row sm:items-center sm:justify-between md:px-8">
-        <p className="font-display text-2xl font-bold">{site.name}</p>
-        <div className="flex gap-5">
-          <a href={site.linkedin} aria-label="LinkedIn" className="hover:text-mustard"><Linkedin /></a>
-          <a href={site.instagram} aria-label="Instagram" className="hover:text-mustard"><Instagram /></a>
+        <div className="flex items-center gap-3">
+          <HankoStamp size="sm" />
+          <p className="font-display text-2xl font-bold">{site.name}</p>
         </div>
-        <a href="#top" className="inline-flex items-center gap-2 font-bold hover:text-mustard"><ArrowUp className="h-4 w-4" aria-hidden /> Torna su</a>
+        <div className="flex gap-5">
+          <a
+            href={site.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className="hover:text-yamabuki"
+          >
+            <Linkedin />
+          </a>
+          <a
+            href={site.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            className="hover:text-yamabuki"
+          >
+            <Instagram />
+          </a>
+        </div>
+        <a
+          href="#top"
+          className="inline-flex items-center gap-2 font-mono text-sm font-bold uppercase tracking-wider hover:text-yamabuki"
+        >
+          <ArrowUp className="h-4 w-4" aria-hidden /> Torna su
+        </a>
       </div>
     </footer>
   );
@@ -351,6 +779,7 @@ function Index() {
       <Header />
       <main>
         <Hero />
+        <KineticTicker />
         <Results />
         <About />
         <Cases />
