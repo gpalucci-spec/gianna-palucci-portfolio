@@ -14,7 +14,7 @@ export interface CertificationItem {
 export const site = {
   name: "Gianna Palucci",
   role: "Social Media Strategist & Marketer",
-  tagline: "Unisco sensibilità artistica e pensiero data-driven per dare voce a chi vuole distinguersi online.",
+  tagline: "Unisco creatività e pensiero data-driven per dare voce a chi vuole distinguersi online.",
   bio: "Sono una Social Media Strategist con una laurea magistrale in Arti Visive e una tesi in Semiotica del Visibile. Dal 2021 trasformo dati e insight in strategie social, campagne Meta Ads, blog e newsletter, prima da freelance e oggi in Webshop Pescara, per brand di settori molto diversi tra loro. Lavoro per far crescere community, engagement e vendite.",
   linkedin: "https://www.linkedin.com/in/gianna-palucci-217820176/",
   facebook: "https://www.facebook.com/profile.php?id=61566656033816",
