@@ -256,4 +256,655 @@ function Hero() {
                       strokeWidth="10"
                     />
                     <line x1="24" y1="100" x2="296" y2="100" stroke="#F7F5F0" strokeWidth="3" />
-                    <rect x="272" y="24" width="24
+                    <rect x="272" y="24" width="24" height="24" fill="#FFC800" />
+                  </svg>
+                </div>
+
+                <ul className="grid grid-cols-2 gap-3 pt-1">
+                  {pillars.map((p) => (
+                    <li
+                      key={p.num}
+                      className="flex items-center gap-2.5 border border-washi/25 px-3 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-washi"
+                    >
+                      <span className="text-yamabuki">{p.num}</span>
+                      <span>{p.label}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function KineticTicker() {
+  const items = [
+    "SOCIAL MEDIA STRATEGY",
+    "REELS & TIKTOK NATIVE",
+    "META ADS PERFORMANCE",
+    "CREATIVE DIRECTION",
+    "DATA & ANALYTICS",
+  ];
+  return (
+    <div
+      aria-hidden="true"
+      className="marquee overflow-hidden border-b-2 border-ink bg-yamabuki py-3.5 text-ink"
+    >
+      <div className="marquee-track flex w-max items-center gap-8 whitespace-nowrap font-display text-sm font-black uppercase tracking-wider md:text-base">
+        {[...items, ...items].map((label, idx) => (
+          <span key={idx} className="inline-flex items-center gap-8">
+            <span>{label}</span>
+            <span className="inline-block h-3 w-3 rotate-45 bg-vermilion" />
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Results() {
+  return (
+    <section id="risultati" className="border-b-2 border-ink bg-washi py-24 text-ink md:py-32">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <SectionTitle index="01" kicker="Risultati in evidenza" title="Numeri che parlano." />
+        <div className="grid gap-8 lg:grid-cols-3">
+          {reels.map((r, i) => (
+            <Reveal key={r.id} delay={i * 120}>
+              <article className="flex h-full flex-col border-2 border-ink bg-washi shadow-[6px_6px_0px_0px_var(--ink)] transition-transform hover:-translate-y-1">
+                <div className="flex items-center justify-between border-b-2 border-ink bg-ink px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-washi">
+                  <span className="flex items-center gap-2">
+                    <span className="inline-block h-2 w-2 bg-vermilion" aria-hidden="true" />
+                    REEL 0{i + 1}
+                  </span>
+                  <span className="truncate text-yamabuki">{r.client}</span>
+                </div>
+
+                <div className="grid flex-1 grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] gap-4 p-4">
+                  <div className="overflow-hidden border-2 border-ink bg-ink">
+                    <ReelPlayer src={r.videoSrc} poster={r.poster} label={`Reel ${r.client}`} />
+                  </div>
+                  <div className="flex min-w-0 flex-col justify-between gap-4 py-1">
+                    <div className="space-y-4">
+                      {r.metrics.map((m, j) => (
+                        <div key={j} className="min-w-0 border-l-4 border-vermilion pl-3">
+                          <p className="break-words font-display font-black text-ink">
+                            <Counter value={m.value} />
+                          </p>
+                          <p className="mt-0.5 text-xs font-bold uppercase tracking-wide text-ink/75">
+                            {m.label}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="border-t-2 border-ink pt-3">
+                      <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-cobalt">
+                        CLIENTE
+                      </p>
+                      <p className="text-sm font-black">{r.client}</p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section id="chi-sono" className="border-b-2 border-ink bg-washi py-24 md:py-32">
+      <div className="mx-auto grid max-w-7xl items-start gap-12 px-5 md:grid-cols-12 md:px-8">
+        <div className="md:col-span-5">
+          <Reveal>
+            <div className="relative border-2 border-ink bg-yamabuki p-3 shadow-[8px_8px_0px_0px_var(--vermilion)]">
+              <img
+                src={portraitImg}
+                alt="Ritratto di Gianna Palucci"
+                width={900}
+                height={1125}
+                loading="lazy"
+                className="aspect-[4/5] w-full border-2 border-ink object-cover object-[50%_30%]"
+              />
+              <div className="absolute right-6 bottom-6">
+                <HankoStamp text="GP" />
+              </div>
+            </div>
+          </Reveal>
+        </div>
+
+        <div className="md:col-span-7">
+          <SectionTitle index="02" kicker="Chi sono" title="Strategia, creatività, dati." />
+          <Reveal>
+            <p className="text-lg leading-relaxed text-ink/90">{site.bio}</p>
+          </Reveal>
+
+          {/* Blocco 1: Formazione Accademica (solo lauree e titoli universitari) */}
+          <Reveal delay={140}>
+            <div className="mt-10 border-2 border-ink bg-cobalt p-6 text-washi shadow-[6px_6px_0px_0px_var(--ink)] md:p-7">
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-washi/25 pb-4">
+                <h3 className="flex items-center gap-2.5 text-2xl font-black uppercase tracking-tight">
+                  <GraduationCap className="h-6 w-6 text-yamabuki" aria-hidden /> Formazione Accademica
+                </h3>
+                <span className="border border-yamabuki px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-widest text-yamabuki">
+                  UNIVERSITÀ
+                </span>
+              </div>
+              <ul className="divide-y divide-washi/20">
+                {education.map((e) => (
+                  <li key={e.title} className="py-3.5 first:pt-0 last:pb-0">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <p className="font-bold text-yamabuki">{e.title}</p>
+                      {e.year && (
+                        <span className="font-mono text-xs font-bold text-washi/80">{e.year}</span>
+                      )}
+                    </div>
+                    <p className="text-sm text-washi/90">{e.school}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+
+          {/* Blocco 2: Certificazioni & Attestati verificabili */}
+          <Reveal delay={220}>
+            <div className="mt-6 border-2 border-ink bg-washi p-6 text-ink shadow-[6px_6px_0px_0px_var(--vermilion)] md:p-7">
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b-2 border-ink pb-4">
+                <h3 className="flex items-center gap-2.5 text-xl font-black uppercase tracking-tight md:text-2xl">
+                  <Award className="h-6 w-6 text-vermilion" aria-hidden /> Certificazioni &amp; Attestati
+                </h3>
+                <a
+                  href={certificationsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Verifica tutte le certificazioni di Gianna Palucci su LinkedIn"
+                  className="inline-flex items-center gap-1.5 border-2 border-ink bg-yamabuki px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-ink transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-cobalt"
+                >
+                  Verifica su LinkedIn <ArrowUpRight className="h-4 w-4" aria-hidden />
+                </a>
+              </div>
+
+              {certifications.length > 0 ? (
+                <ul className="divide-y divide-ink/15">
+                  {certifications.map((c) => (
+                    <li key={`${c.title}-${c.issuer}`} className="py-3 first:pt-0 last:pb-0">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        {c.url ? (
+                          <a
+                            href={c.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-bold text-ink underline-offset-4 hover:text-vermilion hover:underline"
+                          >
+                            <span>{c.title}</span>
+                            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                          </a>
+                        ) : (
+                          <p className="font-bold text-ink">{c.title}</p>
+                        )}
+                        <div className="flex items-center gap-2">
+                          <span className="bg-ink px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-yamabuki">
+                            {c.issuer}
+                          </span>
+                          {c.year && (
+                            <span className="font-mono text-xs font-bold text-cobalt">{c.year}</span>
+                          )}
+                        </div>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-sm text-ink/80">
+                  Consulta l&apos;elenco completo delle certificazioni professionali verificate direttamente sul profilo LinkedIn.
+                </p>
+              )}
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Cases() {
+  const [active, setActive] = useState<CaseStudy | null>(null);
+  return (
+    <section id="casi-studio" className="border-b-2 border-ink bg-yamabuki py-24 text-ink md:py-32">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <SectionTitle index="03" kicker="Casi studio" title="Progetti, dall'idea al risultato." />
+        <div className="grid gap-8 sm:grid-cols-2">
+          {caseStudies.map((c, i) => (
+            <Reveal key={c.id} delay={(i % 2) * 120}>
+              <button
+                type="button"
+                onClick={() => setActive(c)}
+                className="group flex h-full w-full flex-col overflow-hidden border-2 border-ink bg-washi text-left shadow-[6px_6px_0px_0px_var(--ink)] transition-all hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[10px_10px_0px_0px_var(--vermilion)] focus-visible:outline-3 focus-visible:outline-cobalt"
+              >
+                {c.image ? (
+                  <img
+                    src={c.image}
+                    alt={c.title}
+                    loading="lazy"
+                    className="aspect-[16/10] w-full border-b-2 border-ink object-cover"
+                  />
+                ) : (
+                  <div className="flex aspect-[16/10] w-full items-center justify-center border-b-2 border-ink bg-ink font-mono text-sm font-bold uppercase tracking-widest text-yamabuki transition-colors group-hover:bg-vermilion group-hover:text-washi">
+                    [CASE 0{i + 1} // IMMAGINE]
+                  </div>
+                )}
+                <div className="flex flex-1 flex-col justify-between p-6">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="bg-cobalt px-2.5 py-0.5 font-mono text-xs font-bold uppercase tracking-wider text-washi">
+                        {c.sector}
+                      </span>
+                      <span className="font-mono text-xs font-bold text-ink/60">0{i + 1}</span>
+                    </div>
+                    <h3 className="mt-3 text-2xl font-black">{c.title}</h3>
+                    <p className="mt-3 text-sm">
+                      <span className="font-bold">Obiettivo:</span> {c.goal}
+                    </p>
+                    <p className="mt-1 text-sm">
+                      <span className="font-bold">Risultato:</span> {c.result}
+                    </p>
+                  </div>
+                  <p className="mt-6 inline-flex items-center gap-1.5 font-mono text-sm font-bold uppercase tracking-wider text-vermilion group-hover:underline">
+                    Leggi il caso <ArrowUpRight className="h-4 w-4" aria-hidden />
+                  </p>
+                </div>
+              </button>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+
+      <Dialog open={active !== null} onOpenChange={(o) => !o && setActive(null)}>
+        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-none border-2 border-ink bg-washi shadow-[8px_8px_0px_0px_var(--vermilion)] sm:max-w-xl">
+          {active && (
+            <>
+              <DialogHeader>
+                <p className="inline-block w-fit bg-cobalt px-2.5 py-0.5 font-mono text-xs font-bold uppercase tracking-wider text-washi">
+                  {active.sector}
+                </p>
+                <DialogTitle className="mt-2 font-display text-3xl font-black">{active.title}</DialogTitle>
+                <DialogDescription className="sr-only">Dettagli del caso studio</DialogDescription>
+              </DialogHeader>
+              <div className="space-y-5 border-t-2 border-ink pt-4">
+                <div>
+                  <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-vermilion">Obiettivo</h4>
+                  <p className="mt-1">{active.goal}</p>
+                </div>
+                <div>
+                  <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-vermilion">Strategia</h4>
+                  <p className="mt-1">{active.strategy}</p>
+                </div>
+                <div>
+                  <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-vermilion">Risultati</h4>
+                  <ul className="mt-1 list-disc space-y-1 pl-5">
+                    {active.results.map((r, i) => (
+                      <li key={i}>{r}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
+    </section>
+  );
+}
+
+function Services() {
+  return (
+    <section id="servizi" className="border-b-2 border-ink bg-ink py-24 text-washi md:py-32">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <SectionTitle index="04" kicker="Servizi" title="Come posso aiutarti." dark />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {services.map((s, i) => (
+            <Reveal key={s.n} delay={i * 100}>
+              <div className="flex h-full flex-col justify-between border-2 border-washi/25 bg-ink p-7 transition-all hover:-translate-y-1 hover:border-yamabuki hover:shadow-[6px_6px_0px_0px_var(--vermilion)]">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <p className="font-display text-5xl font-black text-yamabuki">{s.n}</p>
+                    <span className="h-3 w-3 bg-vermilion" aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-6 text-2xl font-black text-washi">{s.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-washi/85">{s.text}</p>
+                </div>
+                <p className="mt-6 border-t border-washi/15 pt-3 font-mono text-[11px] uppercase tracking-widest text-wasabi">
+                  MODULE // {s.n}
+                </p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SpeakerCard({ event, index }: { event: SpeakerEvent; index: number }) {
+  const [playing, setPlaying] = useState(false);
+  const aspectClass = event.aspect === "9/16" ? "aspect-[9/16]" : "aspect-video";
+  const youtubePoster = event.youtubeId
+    ? event.photo || `https://i.ytimg.com/vi/${event.youtubeId}/hqdefault.jpg`
+    : undefined;
+
+  return (
+    <article className="flex h-full flex-col overflow-hidden border-2 border-ink bg-washi shadow-[6px_6px_0px_0px_var(--ink)] transition-transform hover:-translate-y-1">
+      <div className="flex items-center justify-between border-b-2 border-ink bg-ink px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-washi">
+        <span className="flex items-center gap-2">
+          <span className="inline-block h-2 w-2 bg-vermilion" aria-hidden="true" />
+          SPEECH // {event.name}
+        </span>
+        <span className="text-yamabuki">0{index + 1}</span>
+      </div>
+
+      {event.youtubeId ? (
+        playing ? (
+          <div className={`w-full border-b-2 border-ink bg-ink ${aspectClass}`}>
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${event.youtubeId}?autoplay=1&rel=0`}
+              title={`${event.talk} — ${event.name}`}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              className="h-full w-full border-0"
+            />
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setPlaying(true)}
+            aria-label={`Riproduci lo speech: ${event.talk}`}
+            className={`group relative block w-full overflow-hidden border-b-2 border-ink bg-ink text-left ${aspectClass}`}
+          >
+            <img
+              src={youtubePoster}
+              alt={`${event.talk} — ${event.name}`}
+              loading="lazy"
+              className="h-full w-full object-cover opacity-90 transition-transform duration-300 group-hover:scale-105 group-hover:opacity-100"
+            />
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-ink/35 transition-colors group-hover:bg-ink/20">
+              <span className="flex h-16 w-16 items-center justify-center border-2 border-washi bg-vermilion text-washi shadow-[4px_4px_0px_0px_var(--yamabuki)] transition-transform group-hover:scale-105">
+                <Play className="ml-1 h-7 w-7 fill-current" aria-hidden />
+              </span>
+              <span className="border border-ink bg-yamabuki px-3 py-1 font-mono text-xs font-bold uppercase tracking-widest text-ink">
+                Guarda l&apos;intervento
+              </span>
+            </div>
+          </button>
+        )
+      ) : event.videoSrc ? (
+        <video
+          src={event.videoSrc}
+          poster={event.photo}
+          controls
+          playsInline
+          preload="metadata"
+          className={`w-full border-b-2 border-ink bg-ink object-cover ${aspectClass}`}
+        />
+      ) : event.photo ? (
+        <img
+          src={event.photo}
+          alt={event.name}
+          loading="lazy"
+          className="aspect-[4/3] w-full border-b-2 border-ink object-cover"
+        />
+      ) : (
+        <div className="flex aspect-[4/3] items-center justify-center border-b-2 border-ink bg-yamabuki font-mono text-sm font-bold uppercase tracking-widest text-ink">
+          [FOTO EVENTO 0{index + 1}]
+        </div>
+      )}
+
+      <div className="flex flex-1 flex-col justify-between p-6">
+        <div>
+          <p className="inline-flex items-center gap-2 bg-vermilion px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-washi">
+            <Mic className="h-3.5 w-3.5" aria-hidden />
+            {event.name}
+            {event.date ? ` · ${event.date}` : ""}
+          </p>
+          <h3 className="mt-4 text-2xl font-black">{event.talk}</h3>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function Speaker() {
+  const gridCols =
+    events.length === 1
+      ? "max-w-3xl"
+      : events.length === 2
+        ? "md:grid-cols-2"
+        : "md:grid-cols-2 lg:grid-cols-3";
+
+  return (
+    <section id="speaker" className="border-b-2 border-ink bg-washi py-24 text-ink md:py-32">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <SectionTitle index="05" kicker="Speaker" title="Sul palco." />
+        <div className={`grid gap-8 ${gridCols}`}>
+          {events.map((e, i) => (
+            <Reveal key={i} delay={i * 100}>
+              <SpeakerCard event={e} index={i} />
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Cv() {
+  return (
+    <section id="cv" className="border-b-2 border-ink bg-ink py-24 text-washi md:py-32">
+      <div className="mx-auto max-w-4xl px-5 md:px-8">
+        <SectionTitle index="06" kicker="CV" title="Esperienze." dark />
+        <ol className="relative border-l-2 border-vermilion">
+          {experiences.map((x, i) => (
+            <li key={i} className="relative mb-12 pl-8 last:mb-0">
+              <span
+                aria-hidden="true"
+                className="absolute -left-[9px] top-1.5 h-4 w-4 border-2 border-ink bg-yamabuki"
+              />
+              <Reveal delay={i * 100}>
+                <p className="font-mono text-sm font-bold uppercase tracking-wider text-yamabuki">
+                  {x.years}
+                </p>
+                <h3 className="mt-1 text-2xl font-black text-washi">{x.role}</h3>
+                <p className="font-bold text-wasabi">{x.company}</p>
+                {x.description && <p className="mt-2 text-washi/85">{x.description}</p>}
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+        <Reveal className="mt-14">
+          <a
+            href={cvPdfUrl}
+            download
+            className="inline-flex items-center gap-2 border-2 border-yamabuki bg-yamabuki px-7 py-3.5 font-bold uppercase tracking-wider text-ink shadow-[5px_5px_0px_0px_var(--vermilion)] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0px_0px_var(--vermilion)]"
+          >
+            <Download className="h-5 w-5" aria-hidden /> Scarica il CV (PDF)
+          </a>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+const contactSchema = z.object({
+  name: z.string().trim().min(1, "Inserisci il tuo nome").max(100, "Massimo 100 caratteri"),
+  email: z.string().trim().email("Email non valida").max(255),
+  message: z.string().trim().min(1, "Scrivi un messaggio").max(2000, "Massimo 2000 caratteri"),
+  privacy: z.literal(true, { message: "Devi accettare l'informativa privacy" }),
+});
+
+function Contact() {
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const onSubmit = (ev: FormEvent<HTMLFormElement>) => {
+    ev.preventDefault();
+    const fd = new FormData(ev.currentTarget);
+    const res = contactSchema.safeParse({
+      name: fd.get("name"),
+      email: fd.get("email"),
+      message: fd.get("message"),
+      privacy: fd.get("privacy") === "on",
+    });
+    if (!res.success) {
+      const e: Record<string, string> = {};
+      for (const issue of res.error.issues) {
+        const k = String(issue.path[0]);
+        e[k] ??= issue.message;
+      }
+      setErrors(e);
+      return;
+    }
+    setErrors({});
+    const { name, email, message } = res.data;
+    const subject = encodeURIComponent(`Contatto dal sito: ${name}`);
+    const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    toast.success("Ho aperto il tuo programma di posta con il messaggio già pronto!");
+  };
+
+  const field =
+    "mt-2 w-full border-2 border-ink bg-washi px-4 py-3 outline-hidden focus:border-vermilion focus:bg-white";
+  const err = (k: string) =>
+    errors[k] && (
+      <p className="mt-1 text-sm font-bold text-vermilion" role="alert">
+        {errors[k]}
+      </p>
+    );
+
+  return (
+    <section id="contatti" className="bg-washi py-24 text-ink md:py-32">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 md:grid-cols-2 md:px-8">
+        <div>
+          <SectionTitle index="07" kicker="Contatti" title="Lavoriamo insieme." />
+          <Reveal>
+            <p className="text-lg">Raccontami il tuo progetto: ti rispondo al più presto.</p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="inline-flex items-center gap-2 border-2 border-ink bg-yamabuki px-5 py-3 font-bold text-ink shadow-[4px_4px_0px_0px_var(--ink)] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5"
+              >
+                <Mail className="h-5 w-5" aria-hidden /> {CONTACT_EMAIL}
+              </a>
+              {socialChannels.map(({ href, label, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border-2 border-ink bg-washi px-5 py-3 font-bold text-ink shadow-[4px_4px_0px_0px_var(--ink)] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-cobalt hover:text-washi"
+                >
+                  <Icon className="h-5 w-5" aria-hidden /> {label}
+                </a>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+
+        <Reveal>
+          <form
+            onSubmit={onSubmit}
+            noValidate
+            className="space-y-5 border-2 border-ink bg-washi p-6 shadow-[8px_8px_0px_0px_var(--ink)] md:p-8"
+          >
+            <div>
+              <label htmlFor="name" className="font-mono text-xs font-bold uppercase tracking-wider">
+                Nome
+              </label>
+              <input id="name" name="name" maxLength={100} className={field} />
+              {err("name")}
+            </div>
+            <div>
+              <label htmlFor="email" className="font-mono text-xs font-bold uppercase tracking-wider">
+                Email
+              </label>
+              <input id="email" name="email" type="email" maxLength={255} className={field} />
+              {err("email")}
+            </div>
+            <div>
+              <label htmlFor="message" className="font-mono text-xs font-bold uppercase tracking-wider">
+                Messaggio
+              </label>
+              <textarea id="message" name="message" rows={5} maxLength={2000} className={field} />
+              {err("message")}
+            </div>
+            <div>
+              <label className="flex items-start gap-3 text-sm">
+                <input type="checkbox" name="privacy" required className="mt-1 h-5 w-5 accent-vermilion" />
+                <span>Ho letto e accetto l&apos;informativa privacy *</span>
+              </label>
+              {err("privacy")}
+            </div>
+            <button type="submit" className={`${btnVermilion} w-full`}>
+              Invia messaggio
+            </button>
+          </form>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="border-t-2 border-ink bg-ink py-12 text-washi">
+      <div className="mx-auto flex max-w-7xl flex-col items-start gap-6 px-5 sm:flex-row sm:items-center sm:justify-between md:px-8">
+        <div className="flex items-center gap-3">
+          <HankoStamp size="sm" />
+          <p className="font-display text-2xl font-bold">{site.name}</p>
+        </div>
+        <div className="flex gap-5">
+          {socialChannels.map(({ href, label, Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              className="hover:text-yamabuki"
+            >
+              <Icon aria-hidden />
+            </a>
+          ))}
+        </div>
+        <a
+          href="#top"
+          className="inline-flex items-center gap-2 font-mono text-sm font-bold uppercase tracking-wider hover:text-yamabuki"
+        >
+          <ArrowUp className="h-4 w-4" aria-hidden /> Torna su
+        </a>
+      </div>
+    </footer>
+  );
+}
+
+function Index() {
+  return (
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <KineticTicker />
+        <Results />
+        <About />
+        <Cases />
+        <Services />
+        <Speaker />
+        <Cv />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  );
+}
