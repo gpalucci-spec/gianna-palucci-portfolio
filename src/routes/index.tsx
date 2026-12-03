@@ -242,40 +242,76 @@ function Hero() {
           <div className="lg:col-span-5">
             <Reveal delay={140}>
               <div className="border-2 border-washi bg-ink p-6 shadow-[8px_8px_0px_0px_var(--vermilion)] md:p-8">
-                <div className="flex items-center justify-between border-b-2 border-washi/20 pb-5">
-                  <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-yamabuki">
-                    {site.name}
-                  </span>
+                {/* Blocco 1: Intestazione identitaria */}
+                <div className="flex items-center justify-between gap-4 border-b border-washi/20 pb-5">
+                  <div>
+                    <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-yamabuki">
+                      DAL 2021 · PESCARA / REMOTO
+                    </p>
+                    <p className="mt-1 font-display text-lg font-bold text-washi">
+                      {site.name}
+                    </p>
+                  </div>
                   <HankoStamp text="GP" />
                 </div>
 
-                <div className="my-6 border-2 border-washi/20 bg-ink p-4">
-                  <svg viewBox="0 0 320 200" className="h-auto w-full" aria-hidden="true">
-                    <rect width="320" height="200" fill="#0B0B10" />
-                    <rect x="24" y="24" width="68" height="152" fill="#1A4BFF" />
-                    <circle cx="176" cy="100" r="68" fill="#FF2E1A" />
-                    <path
-                      d="M 108 176 A 68 68 0 0 1 244 176"
-                      fill="none"
-                      stroke="#FFC800"
-                      strokeWidth="10"
-                    />
-                    <line x1="24" y1="100" x2="296" y2="100" stroke="#F7F5F0" strokeWidth="3" />
-                    <rect x="272" y="24" width="24" height="24" fill="#FFC800" />
-                  </svg>
+                {/* Blocco 2: Evidenza di autorevolezza e risultati reali */}
+                <div className="border-b border-washi/20 py-6">
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-vermilion">
+                    TRACK RECORD &amp; IMPATTO
+                  </p>
+                  <ul className="mt-4 space-y-3 text-sm leading-relaxed text-washi/90">
+                    <li className="flex items-start gap-2.5">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-yamabuki" aria-hidden="true" />
+                      <span>
+                        Strategie social, contenuti nativi e campagne{" "}
+                        <strong className="font-bold text-washi">Meta Ads</strong> dal 2021 per brand B2B e B2C.
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-yamabuki" aria-hidden="true" />
+                      <span>
+                        Formazione in{" "}
+                        <strong className="font-bold text-washi">Semiotica del Visibile</strong> e intervento da speaker agli{" "}
+                        <strong className="font-bold text-washi">Innovative Days</strong>.
+                      </span>
+                    </li>
+                  </ul>
+                  <a
+                    href="#risultati"
+                    className="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-yamabuki underline decoration-yamabuki/50 decoration-2 underline-offset-4 transition-colors hover:text-washi hover:decoration-vermilion focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-yamabuki"
+                  >
+                    Esplora i numeri reali <ArrowUpRight className="h-4 w-4" aria-hidden />
+                  </a>
                 </div>
 
-                <ul className="grid grid-cols-2 gap-3 pt-1">
-                  {pillars.map((p) => (
-                    <li
-                      key={p.num}
-                      className="flex items-center gap-2.5 border border-washi/25 px-3 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-washi"
-                    >
-                      <span className="text-yamabuki">{p.num}</span>
-                      <span>{p.label}</span>
-                    </li>
-                  ))}
-                </ul>
+                {/* Blocco 3: Indice navigabile delle competenze */}
+                <div className="pt-6">
+                  <p className="mb-3 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-washi/70">
+                    AREE DI INTERVENTO
+                  </p>
+                  <nav aria-label="Aree di intervento">
+                    <ul className="grid grid-cols-2 gap-3">
+                      {pillars.map((p) => (
+                        <li key={p.num}>
+                          <a
+                            href="#servizi"
+                            className="group flex items-center justify-between border border-washi/30 px-3 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-washi transition-colors hover:border-yamabuki hover:text-yamabuki focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-yamabuki"
+                          >
+                            <span className="flex items-center gap-2">
+                              <span className="text-yamabuki">{p.num}</span>
+                              <span>{p.label}</span>
+                            </span>
+                            <ArrowUpRight
+                              className="h-3.5 w-3.5 text-washi/50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-yamabuki"
+                              aria-hidden
+                            />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                </div>
               </div>
             </Reveal>
           </div>
