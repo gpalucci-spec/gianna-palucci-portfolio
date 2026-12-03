@@ -1,3 +1,16 @@
+export interface EducationItem {
+  title: string;
+  school: string;
+  year?: string;
+}
+
+export interface CertificationItem {
+  title: string;
+  issuer: string;
+  year?: string;
+  url?: string;
+}
+
 export const site = {
   name: "Gianna Palucci",
   role: "Social Media Strategist & Marketer",
@@ -7,10 +20,34 @@ export const site = {
   facebook: "https://www.facebook.com/profile.php?id=61566656033816",
 };
 
-export const education = [
-  { title: "Attestato Social Media Manager", school: "CIFAP Formazione · 2021" },
-  { title: "Laurea magistrale in Arti Visive", school: "Università di Bologna · 2019" },
-  { title: "Laurea triennale in Beni Culturali e Ambientali", school: "Università dell'Aquila · 2015" },
+export const education: EducationItem[] = [
+  {
+    title: "Laurea magistrale in Arti Visive",
+    school: "Università di Bologna",
+    year: "2019",
+  },
+  {
+    title: "Laurea triennale in Beni Culturali e Ambientali",
+    school: "Università dell'Aquila",
+    year: "2015",
+  },
+];
+
+export const certificationsUrl =
+  "https://www.linkedin.com/in/gianna-palucci-217820176/details/certifications/";
+
+export const certifications: CertificationItem[] = [
+  {
+    title: "Attestato Social Media Manager",
+    issuer: "CIFAP Formazione",
+    year: "2021",
+  },
+  // Per aggiungere altri attestati da LinkedIn, duplica un blocco qui sotto:
+  // {
+  //   title: "Nome della certificazione",
+  //   issuer: "Ente emittente (es. Meta, Google, HubSpot)",
+  //   year: "2024",
+  // },
 ];
 
 export const services = [
