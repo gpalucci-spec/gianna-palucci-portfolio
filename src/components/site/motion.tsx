@@ -57,3 +57,21 @@ export function Counter({ value }: { value: string }) {
   }, [value]);
   return <span ref={ref}>{shown}</span>;
 }
+
+/** Banda di testo scorrevole e decorativa: solo transform, pausa su hover/focus, ferma con reduced-motion. */
+export function Marquee({ items, dark = false }: { items: string[]; dark?: boolean }) {
+  const row = (hidden: boolean) => (
+    <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center">
+      {items.map((t, i) => (
+        <li key={i} className="flex items-center whitespace-nowrap px-6 font-display text-3xl font-bold uppercase md:text-5xl">
+          {t}<span aria-hidden className={cn("ml-12", dark ? "text-lime" : "text-ink")}>✦</span>
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <div className={cn("marquee overflow-hidden border-y-2 border-ink py-5", dark ? "bg-ink text-cream" : "bg-lime text-ink")}>
+      <div className="marquee-track flex w-max">{row(false)}{row(true)}</div>
+    </div>
+  );
+}

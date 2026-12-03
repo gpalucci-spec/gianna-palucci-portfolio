@@ -23,8 +23,6 @@
  * classes (e.g. --color-primary -> bg-primary, text-primary).
  *
  * The :root and .dark blocks define the actual color values using oklch.
- * Eccezione voluta: la palette del brand (--ink ... --coral) è in esadecimale per
- * coincidere al pixel con i codici ufficiali. Non convertirla in oklch.
  *
  * To add a new semantic color:
  * 1. Add the variable to :root (light value) and .dark (dark value)
@@ -76,33 +74,30 @@
 
 :root {
   --radius: 0.75rem;
-  /* Palette ufficiale in esadecimale: i colori coincidono al pixel con il PDF "sito palette". */
-  --ink: #1A1A1A;
-  --cream: #FFFDF5;
-  --olive: #6B8F24;
-  --mustard: #E6B65B;
-  --wine: #8A0000;
-  --butter: #F0E78E;
-  --coral: #CD5B5B;
+  /* Palette "alta tensione": basi nero ossidiana / bianco gesso, accenti lime e corallo (10%). */
+  --ink: oklch(0.1462 0.0064 285.58);   /* #0A0A0D */
+  --cream: oklch(0.9797 0.0026 286.35); /* #F8F8FA */
+  --lime: oklch(0.9307 0.2286 123.09);  /* #CCFF00: solo su fondo scuro o come sfondo con testo ink */
+  --hot: oklch(0.66 0.2286 17.47);      /* #FF3B5C: testo ink sopra; testo chiaro solo per display */
   --background: var(--cream);
   --foreground: var(--ink);
   --card: var(--cream);
   --card-foreground: var(--ink);
   --popover: var(--cream);
   --popover-foreground: var(--ink);
-  --primary: var(--wine);
+  --primary: var(--ink);
   --primary-foreground: var(--cream);
-  --secondary: var(--butter);
+  --secondary: var(--lime);
   --secondary-foreground: var(--ink);
-  --muted: var(--butter);
+  --muted: oklch(0.93 0.003 286);
   --muted-foreground: oklch(0.36 0 0);
-  --accent: var(--mustard);
+  --accent: var(--lime);
   --accent-foreground: var(--ink);
-  --destructive: var(--wine);
-  --destructive-foreground: var(--cream);
+  --destructive: var(--hot);
+  --destructive-foreground: var(--ink);
   --border: rgb(26 26 26 / 15%);
   --input: rgb(26 26 26 / 30%);
-  --ring: var(--coral);
+  --ring: var(--hot);
 }
 
 /*
@@ -135,11 +130,8 @@
   --font-sans: "Figtree", "Figtree Fallback", Arial, sans-serif;
   --color-ink: var(--ink);
   --color-cream: var(--cream);
-  --color-olive: var(--olive);
-  --color-mustard: var(--mustard);
-  --color-wine: var(--wine);
-  --color-butter: var(--butter);
-  --color-coral: var(--coral);
+  --color-lime: var(--lime);
+  --color-hot: var(--hot);
 }
 
 @utility reveal {
@@ -179,10 +171,10 @@ html { scroll-behavior: smooth; }
  * clamp(min, preferito, max): cresce in modo fluido da 360 px a 1440 px di larghezza.
  */
 h1 {
-  font-size: clamp(3rem, 1.6rem + 7vw, 8.5rem);
-  line-height: 0.98;
+  font-size: clamp(3.25rem, 1.4rem + 8vw, 9.5rem);
+  line-height: 0.95;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.05em;
 }
 main h2 {
   font-size: clamp(2.25rem, 1.7rem + 2.4vw, 3.75rem);
@@ -199,3 +191,9 @@ main h2 {
   font-size: clamp(1.625rem, 1.2rem + 0.9vw, 2.125rem);
   line-height: 1.05;
 }
+
+/* Marquee: solo transform; si ferma al passaggio del mouse, col focus e con prefers-reduced-motion. */
+@keyframes marquee { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+.marquee-track { animation: marquee 28s linear infinite; will-change: transform; }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
