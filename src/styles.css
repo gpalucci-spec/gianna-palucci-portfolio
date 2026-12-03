@@ -1,9 +1,6 @@
 /*
  * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * - Keep every @import in this top block, above @theme and the rest of the file. Install an
- *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
- *   build resolves @import from the filesystem. Load those with a <link> in the head() of
- *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ * Keep every @import in this top block, above @theme and the rest of the file.
  */
 @import "tailwindcss" source(none);
 @source "../src";
@@ -11,23 +8,6 @@
 @import "./fonts.css";
 
 @custom-variant dark (&:is(.dark *));
-
-/*
- * Design system definition.
- *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
- */
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -73,41 +53,44 @@
 }
 
 :root {
-  --radius: 0.75rem;
-  /* Palette "alta tensione": basi nero ossidiana / bianco gesso, accenti lime e corallo (10%). */
-  --ink: oklch(0.1462 0.0064 285.58);   /* #0A0A0D */
-  --cream: oklch(0.9797 0.0026 286.35); /* #F8F8FA */
-  --lime: oklch(0.9307 0.2286 123.09);  /* #CCFF00: solo su fondo scuro o come sfondo con testo ink */
-  --hot: oklch(0.66 0.2286 17.47);      /* #FF3B5C: testo ink sopra; testo chiaro solo per display */
-  --background: var(--cream);
+  --radius: 0.25rem;
+
+  /* Palette giapponese contemporanea (Neo-Tokyo Editorial) calibrata in OKLCH */
+  --ink: oklch(0.145 0.012 275);         /* #0B0B10 - Inchiostro Sumi */
+  --washi: oklch(0.972 0.008 85);        /* #F7F5F0 - Carta Washi */
+  --vermilion: oklch(0.61 0.245 27);     /* #FF2E1A - Vermiglio Shu-iro (timbro Hanko e CTA) */
+  --yamabuki: oklch(0.86 0.195 88);      /* #FFC800 - Giallo oro elettrico Yamabuki */
+  --cobalt: oklch(0.52 0.245 262);       /* #1A4BFF - Blu Cobalto Tokyo */
+  --wasabi: oklch(0.89 0.21 128);        /* #B8FF2C - Verde Wasabi neon (dettagli stato) */
+
+  /* Alias di compatibilità per eventuali componenti secondari */
+  --cream: var(--washi);
+  --wine: var(--vermilion);
+  --mustard: var(--yamabuki);
+  --olive: var(--cobalt);
+  --coral: var(--vermilion);
+
+  --background: var(--washi);
   --foreground: var(--ink);
-  --card: var(--cream);
+  --card: var(--washi);
   --card-foreground: var(--ink);
-  --popover: var(--cream);
+  --popover: var(--washi);
   --popover-foreground: var(--ink);
-  --primary: var(--ink);
-  --primary-foreground: var(--cream);
-  --secondary: var(--lime);
+  --primary: var(--vermilion);
+  --primary-foreground: var(--washi);
+  --secondary: var(--yamabuki);
   --secondary-foreground: var(--ink);
-  --muted: oklch(0.93 0.003 286);
-  --muted-foreground: oklch(0.36 0 0);
-  --accent: var(--lime);
+  --muted: oklch(0.925 0.01 85);
+  --muted-foreground: oklch(0.36 0.01 275);
+  --accent: var(--yamabuki);
   --accent-foreground: var(--ink);
-  --destructive: var(--hot);
-  --destructive-foreground: var(--ink);
-  --border: rgb(26 26 26 / 15%);
-  --input: rgb(26 26 26 / 30%);
-  --ring: var(--hot);
+  --destructive: var(--vermilion);
+  --destructive-foreground: var(--washi);
+  --border: rgb(11 11 16 / 18%);
+  --input: rgb(11 11 16 / 32%);
+  --ring: var(--vermilion);
 }
 
-/*
- * Font del sito (Google Fonts, licenza SIL OFL 1.1), dichiarati in src/fonts.css:
- * - Archivo Expanded (larghezza 125, pesi 600-800): titolo hero, numeri grandi, logotipo.
- *   Scelto perché le sue metriche restano entro il 5% di Transforma 600 (x-height, larghezza media).
- * - Figtree (pesi 400-800): titoli di sezione, testi, interfaccia. Entro il 4% di Proxima Nova.
- * Si caricano solo i caratteri latini; le cifre tabulari (tnum) sono incluse.
- * Le famiglie "Fallback" allineano Arial alle misure dei font veri: il testo non salta quando arrivano.
- */
 @font-face {
   font-family: "Archivo Expanded Fallback";
   src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arial");
@@ -129,24 +112,42 @@
   --font-display: "Archivo Expanded", "Archivo Expanded Fallback", Arial, sans-serif;
   --font-sans: "Figtree", "Figtree Fallback", Arial, sans-serif;
   --color-ink: var(--ink);
+  --color-washi: var(--washi);
+  --color-vermilion: var(--vermilion);
+  --color-yamabuki: var(--yamabuki);
+  --color-cobalt: var(--cobalt);
+  --color-wasabi: var(--wasabi);
   --color-cream: var(--cream);
-  --color-lime: var(--lime);
-  --color-hot: var(--hot);
+  --color-wine: var(--wine);
+  --color-mustard: var(--mustard);
+  --color-olive: var(--olive);
+  --color-coral: var(--coral);
 }
 
 @utility reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-  &.is-visible { opacity: 1; transform: none; }
+  transform: translateY(24px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-  html { scroll-behavior: auto !important; }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 @layer base {
   * {
@@ -157,43 +158,70 @@ html { scroll-behavior: smooth; }
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
-  /* Gerarchia come nel sito di riferimento: font largo solo per il titolo principale,
-     titoli di sezione nel font del testo in peso 800. */
-  h1 { font-family: var(--font-display); }
-  h2, h3, h4 { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.01em; }
-  body { font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-  section[id] { scroll-margin-top: 5rem; }
+
+  h1 {
+    font-family: var(--font-display);
+  }
+
+  h2, h3, h4 {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
 }
 
-/*
- * Scala tipografica (fuori dai layer, quindi prevale sulle classi Tailwind dei componenti).
- * clamp(min, preferito, max): cresce in modo fluido da 360 px a 1440 px di larghezza.
- */
 h1 {
-  font-size: clamp(3.25rem, 1.4rem + 8vw, 9.5rem);
-  line-height: 0.95;
+  font-size: clamp(3.15rem, 1.4rem + 7.5vw, 8.25rem);
+  line-height: 0.92;
   font-weight: 700;
   letter-spacing: -0.05em;
 }
+
 main h2 {
   font-size: clamp(2.25rem, 1.7rem + 2.4vw, 3.75rem);
-  line-height: 1.08;
+  line-height: 1.05;
 }
-/* Numeri grandi (metriche, servizi): cifre a larghezza fissa, così i contatori animati non "ballano". */
+
 .font-display {
   font-variant-numeric: tabular-nums lining-nums;
   font-weight: 700;
 }
 
-/* Le metriche stanno in una colonna stretta accanto al reel: il font largo va un po' ridotto. */
 #risultati .font-display {
-  font-size: clamp(1.625rem, 1.2rem + 0.9vw, 2.125rem);
+  font-size: clamp(1.75rem, 1.25rem + 1vw, 2.35rem);
   line-height: 1.05;
 }
 
-/* Marquee: solo transform; si ferma al passaggio del mouse, col focus e con prefers-reduced-motion. */
-@keyframes marquee { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
-.marquee-track { animation: marquee 28s linear infinite; will-change: transform; }
-.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+/* Marquee cinetico: solo transform, pausa al passaggio del mouse e con prefers-reduced-motion */
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marquee 26s linear infinite;
+  will-change: transform;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
